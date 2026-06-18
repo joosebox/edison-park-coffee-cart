@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edison Park Coffee Cart Brief</title>
+  <meta name="description" content="A source-backed one-page infographic brief for the Edison Park morning coffee cart pilot.">
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --ink: #17211c;
+      --muted: #5f6861;
+      --line: #d9ded5;
+      --green: #174936;
+      --green-2: #eef5ef;
+      --blue: #245b73;
+      --copper: #a65e2d;
+      --copper-2: #f2e2d5;
+      --white: #ffffff;
+      --shadow: 0 18px 44px rgba(23, 33, 28, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eceee8;
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.42;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--blue);
+      text-underline-offset: 3px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background: rgba(236, 238, 232, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .button {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
+
+    .page {
+      width: min(1220px, calc(100% - 28px));
+      margin: 24px auto 44px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      min-height: 420px;
+      border-bottom: 12px solid var(--green);
+    }
+
+    .hero-copy {
+      padding: 54px 54px 38px;
+    }
+
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 70px;
+      line-height: .94;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      margin-bottom: 26px;
+      color: var(--copper);
+      font-size: 18px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .lede {
+      max-width: 500px;
+      color: #37443d;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(251, 250, 246, .35), rgba(251, 250, 246, .9)),
+        #f7f4ec;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      display: block;
+    }
+
+    .proof-bar {
+      display: grid;
+      grid-template-columns: 1.1fr repeat(7, 1fr);
+      background: var(--green);
+      color: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proof-heading,
+    .proof-item {
+      min-height: 142px;
+      display: grid;
+      align-content: center;
+      border-right: 1px solid rgba(255, 255, 255, .28);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .proof-heading {
+      text-align: left;
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .proof-item strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 21px;
+      line-height: 1.05;
+    }
+
+    .proof-item span {
+      color: rgba(255, 255, 255, .82);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .proof-item em {
+      display: block;
+      margin-top: 9px;
+      color: #f3c28b;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    .claim-note {
+      padding: 12px 54px;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section {
+      padding: 34px 54px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 34px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 7px;
+      font-size: 17px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .reason-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .reason {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 14px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reason:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .reason p,
+    .panel p,
+    td,
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .label {
+      display: inline-flex;
+      margin-left: 8px;
+      color: var(--copper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .option-card {
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .option-map {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .option-map th,
+    .option-map td {
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .option-map th {
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .option-map td:first-child {
+      color: var(--ink);
+      font-weight: 850;
+      width: 19%;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .panel {
+      min-height: 230px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .72);
+      padding: 20px;
+    }
+
+    .panel h2 {
+      margin-bottom: 10px;
+      font-size: 25px;
+    }
+
+    .gate {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gate:last-child {
+      border-bottom: 0;
+    }
+
+    .gate .icon {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+
+    .scenario-table,
+    .sources-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--white);
+    }
+
+    .scenario-table th,
+    .scenario-table td,
+    .sources-table th,
+    .sources-table td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    .scenario-table th,
+    .sources-table th {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 14px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step strong {
+      color: var(--green);
+    }
+
+    .next-steps {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 24px;
+    }
+
+    .numbered {
+      counter-reset: item;
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .numbered li {
+      counter-increment: item;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 10px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .numbered li::before {
+      content: counter(item);
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 54px 24px;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .two-col,
+      .three-col,
+      .next-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .proof-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .proof-heading {
+        grid-column: 1 / -1;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .hero-copy,
+      .section,
+      .claim-note,
+      .footer-note {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="button" href="./">Back to site</a>
+    <button class="button primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    <a class="button" href="edison-park-coffee-cart-brief.png">Download PNG</a>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="mark">C</div>
+        <h1>Edison Park Morning Coffee Cart</h1>
+        <div class="subhead">A proposal for Moretti's</div>
+        <p class="lede">A low-friction, low-overhead morning coffee cart pilot for Edison Park Metra commuters, built to validate demand before anyone commits to a full coffee shop.</p>
+      </div>
+      <div class="hero-art" aria-label="Illustrated coffee cart and station area">
+        <svg viewBox="0 0 760 420" role="img" aria-labelledby="brief-art-title brief-art-desc">
+          <title id="brief-art-title">Coffee cart near Edison Park Metra</title>
+          <desc id="brief-art-desc">A polished green coffee cart over a station-area map motif, with Edison Park Metra and N Olmstead Ave labels.</desc>
+          <rect width="760" height="420" fill="#f7f4ec"></rect>
+          <path d="M392 0 L742 0 L742 420 L392 420 Z" fill="#f2f4ef"></path>
+          <path d="M410 28 H735 M410 76 H735 M410 124 H735 M410 172 H735 M410 220 H735 M410 268 H735 M410 316 H735 M410 364 H735" stroke="#d9ded5" stroke-width="1.5"></path>
+          <path d="M440 0 V420 M488 0 V420 M536 0 V420 M584 0 V420 M632 0 V420 M680 0 V420" stroke="#d9ded5" stroke-width="1.5"></path>
+          <path d="M538 -30 C578 68 614 148 772 238" fill="none" stroke="#dfeaf0" stroke-width="46" stroke-linecap="round"></path>
+          <path d="M538 -30 C578 68 614 148 772 238" fill="none" stroke="#245b73" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 12"></path>
+          <g transform="translate(470 58)">
+            <circle cx="0" cy="0" r="32" fill="#245b73"></circle>
+            <rect x="-13" y="-10" width="26" height="26" rx="5" fill="#fff"></rect>
+            <circle cx="-8" cy="22" r="4" fill="#fff"></circle>
+            <circle cx="8" cy="22" r="4" fill="#fff"></circle>
+            <text x="45" y="-5" fill="#245b73" font-size="20" font-weight="900">Edison Park</text>
+            <text x="45" y="20" fill="#245b73" font-size="18" font-weight="800">Metra</text>
+          </g>
+          <text x="480" y="322" fill="#37443d" font-size="18" font-weight="800">Edison Park station area</text>
+          <g transform="translate(116 94)">
+            <path d="M0 96 L394 96 L342 10 L52 10 Z" fill="#174936"></path>
+            <path d="M42 10 H354" stroke="#fbfaf6" stroke-width="5" stroke-linecap="round"></path>
+            <rect x="36" y="96" width="322" height="178" rx="10" fill="#174936"></rect>
+            <rect x="62" y="120" width="270" height="92" rx="8" fill="#24553f"></rect>
+            <rect x="98" y="140" width="74" height="54" rx="6" fill="#fbfaf6"></rect>
+            <rect x="196" y="140" width="36" height="54" rx="6" fill="#fbfaf6"></rect>
+            <rect x="254" y="140" width="46" height="54" rx="6" fill="#fbfaf6"></rect>
+            <rect x="128" y="228" width="138" height="42" rx="6" fill="#fbfaf6"></rect>
+            <text x="197" y="255" text-anchor="middle" fill="#174936" font-size="20" font-weight="900">COFFEE</text>
+            <circle cx="92" cy="298" r="32" fill="#17211c"></circle>
+            <circle cx="306" cy="298" r="32" fill="#17211c"></circle>
+            <circle cx="92" cy="298" r="14" fill="#fbfaf6"></circle>
+            <circle cx="306" cy="298" r="14" fill="#fbfaf6"></circle>
+            <rect x="64" y="274" width="268" height="14" rx="7" fill="#a65e2d"></rect>
+          </g>
+          <g transform="translate(574 178)">
+            <path d="M0 0 C32 -30 84 -30 116 0 C146 28 146 82 116 112 C84 142 32 142 0 112 C-30 82 -30 28 0 0Z" fill="#a65e2d"></path>
+            <path d="M42 38 H76 V76 H42 Z" fill="#fff"></path>
+            <path d="M48 38 C48 20 72 20 72 38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></path>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="proof-bar" aria-label="Proof at a glance">
+      <div class="proof-heading">Proof<br>at-a-glance</div>
+      <div class="proof-item"><strong>6730 North Olmstead</strong><span>Edison Park Metra address</span><em>Verified</em></div>
+      <div class="proof-item"><strong>6727 N Olmsted</strong><span>Moretti's Edison Park address</span><em>Verified</em></div>
+      <div class="proof-item"><strong>~5:11 AM</strong><span>First early inbound UP-NW stop in current source</span><em>Verified</em></div>
+      <div class="proof-item"><strong>11,558</strong><span>Edison Park population</span><em>Verified</em></div>
+      <div class="proof-item"><strong>4,681</strong><span>Edison Park households</span><em>Verified</em></div>
+      <div class="proof-item"><strong>$128,066</strong><span>Median household income</span><em>Verified</em></div>
+      <div class="proof-item"><strong>752</strong><span>Official old Metra weekday boardings, 2018</span><em>Verified</em></div>
+    </section>
+
+    <div class="claim-note">Claim labels: Transcript = from provided transcript. Verified = official or source-backed. Calculated = derived from stated model assumptions. Assumption = informed planning assumption. Needs Confirmation = requires approval or direct verification.</div>
+
+    <section class="section two-col">
+      <div>
+        <h2>Why a cart, not a shop?</h2>
+        <div class="reason-list">
+          <div class="reason"><div class="icon">1</div><div><h3>Speed to value</h3><p>Lower capital and faster launch to test the morning commuter window. <span class="label">Assumption</span></p></div></div>
+          <div class="reason"><div class="icon">2</div><div><h3>Lower overhead</h3><p>No storefront lease before demand is proven. <span class="label">Transcript</span></p></div></div>
+          <div class="reason"><div class="icon">3</div><div><h3>Right where demand is</h3><p>Positioned for station-edge convenience if location permission is secured. <span class="label">Needs Confirmation</span></p></div></div>
+          <div class="reason"><div class="icon">4</div><div><h3>Flexible and scalable</h3><p>Pilot, learn, adjust, extend, or shut down before scaling. <span class="label">Assumption</span></p></div></div>
+          <div class="reason"><div class="icon">5</div><div><h3>Complementary to Moretti's</h3><p>Targets off-peak morning visibility and neighborhood goodwill. <span class="label">Assumption</span></p></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Exhaustive option map</h2>
+        <table class="option-map">
+          <thead><tr><th>Category</th><th>Default</th><th>Strong backups</th><th>Higher-risk or later</th></tr></thead>
+          <tbody>
+            <tr><td>Partner</td><td>Moretti's feedback, storage, or location conversation</td><td>Chamber, Cafe Touche, EP Fresh, restaurant row</td><td>Metra concession path, public-way-only plan</td></tr>
+            <tr><td>Funding</td><td>Host/storage help plus lean self or family funding</td><td>Moretti's seed, family loan/equity, supplier sponsor</td><td>Bank debt, credit-card debt, full investor raise</td></tr>
+            <tr><td>Location</td><td>Partner-controlled station-adjacent spot if legal</td><td>Chamber/station conversation, restaurant frontage, events</td><td>Sidewalk-only plan without written approval</td></tr>
+            <tr><td>Menu</td><td>Hot brewed coffee and wrapped licensed bakery goods</td><td>Cold brew, tea, simple shelf-stable add-ons</td><td>Espresso, open pastry display, made-to-order breakfast</td></tr>
+            <tr><td>Compliance</td><td>BACP/CDPH-confirmed mobile coffee/cart path</td><td>Pop-up, host, or special-event route</td><td>Unverified public-way cart or cooking-heavy model</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section three-col">
+      <div class="panel">
+        <h2>Compliance gates</h2>
+        <div class="gate"><div class="icon">A</div><div><h3>BACP/CDPH category</h3><p>Confirm whether coffee cart, mobile food dispenser, mobile prepared food vendor, pop-up, or host path applies. <span class="label">Needs Confirmation</span></p></div></div>
+        <div class="gate"><div class="icon">B</div><div><h3>Menu approval</h3><p>Confirm coffee, cold brew, dairy, and wrapped goods before purchase. <span class="label">Needs Confirmation</span></p></div></div>
+        <div class="gate"><div class="icon">C</div><div><h3>Commissary and storage</h3><p>Document where the cart is stored, cleaned, and serviced. <span class="label">Needs Confirmation</span></p></div></div>
+        <div class="gate"><div class="icon">D</div><div><h3>Insurance and location</h3><p>Confirm property/public-way permission and required coverages. <span class="label">Needs Confirmation</span></p></div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Financial scenarios</h2>
+        <p>Order-of-magnitude planning model, not quotes. Replace every assumption before spending.</p>
+        <table class="scenario-table">
+          <thead><tr><th>Scenario</th><th>Startup</th><th>Break-even/day</th><th>Label</th></tr></thead>
+          <tbody>
+            <tr><td>Barebones brewed pilot</td><td>$12.3k</td><td>15 customers if founder-operated, 5% partner share</td><td>Calculated</td></tr>
+            <tr><td>Lean professional pilot</td><td>$21.1k</td><td>44 customers with paid labor and 12% partner share</td><td>Calculated</td></tr>
+            <tr><td>Espresso/full cafe cart</td><td>$44.7k</td><td>Later only after proof</td><td>Assumption</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>30-day pilot roadmap</h2>
+        <div class="roadmap">
+          <div class="step"><strong>Days 1-5</strong><div><h3>Align and approve</h3><p>Confirm partner scope, ownership, and city questions.</p></div></div>
+          <div class="step"><strong>Days 6-10</strong><div><h3>Permits initiated</h3><p>Submit or schedule required BACP/CDPH steps.</p></div></div>
+          <div class="step"><strong>Days 11-18</strong><div><h3>Build and source</h3><p>Buy only after gates; finalize supplier quotes.</p></div></div>
+          <div class="step"><strong>Days 19-25</strong><div><h3>Soft setup</h3><p>Train, test line flow, confirm logs and cleanup.</p></div></div>
+          <div class="step"><strong>Days 26-30</strong><div><h3>Pilot launch</h3><p>Open for morning service, measure daily, decide next step.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section next-steps">
+      <div>
+        <h2>Source-backed next steps</h2>
+        <ol class="numbered">
+          <li><span><strong>Validate and secure approvals.</strong><br>Engage BACP/CDPH, Moretti's, and property/location authority.</span></li>
+          <li><span><strong>Finalize pilot plan.</strong><br>Define menu, hours, staffing, ownership, and success thresholds.</span></li>
+          <li><span><strong>Execute 30-day pilot.</strong><br>Launch, measure, learn, and adjust once.</span></li>
+          <li><span><strong>Decide and scale.</strong><br>Extend, revise, stop, or build a larger plan from real data.</span></li>
+        </ol>
+      </div>
+      <div>
+        <h2>Sources and proof</h2>
+        <table class="sources-table">
+          <thead><tr><th>Proof point</th><th>Value</th><th>Source</th><th>Label</th></tr></thead>
+          <tbody>
+            <tr><td>Edison Park Metra address</td><td>6730 North Olmstead Avenue</td><td>Metra station page</td><td>Verified</td></tr>
+            <tr><td>Moretti's address</td><td>6727 N Olmsted Ave</td><td>Moretti's official site</td><td>Verified</td></tr>
+            <tr><td>UP-NW early inbound stop</td><td>Around 5:11 AM</td><td>Metra UP-NW schedule PDF</td><td>Verified</td></tr>
+            <tr><td>Edison Park population</td><td>11,558</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
+            <tr><td>Edison Park households</td><td>4,681</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
+            <tr><td>Median household income</td><td>$128,066</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
+            <tr><td>Old official Metra count</td><td>752 weekday boardings in 2018</td><td>Metra station count report</td><td>Verified</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>This proposal is for discussion only and does not constitute an offer, contract, legal opinion, or permit approval.</span>
+      <span>All final claims must be rechecked before outreach or spend.</span>
+    </div>
+  </main>
+
+  <script>
+    if (!location.protocol.startsWith("http")) {
+      document.querySelector('[href="edison-park-coffee-cart-brief.png"]').setAttribute("hidden", "hidden");
+    }
+  </script>
+</body>
+</html>

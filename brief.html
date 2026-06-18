@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Edison Park Coffee Cart Brief</title>
-  <meta name="description" content="A partner-ready one-page infographic brief for the Edison Park morning coffee cart pilot.">
+  <title>Edison Park Coffee Cart Infographic</title>
+  <meta name="description" content="A partner-ready proposal infographic for the Edison Park morning coffee cart pilot.">
   <style>
     :root {
       --paper: #fbfaf6;
+      --sheet: #fffdf8;
       --ink: #17211c;
-      --muted: #5f6861;
-      --line: #d9ded5;
+      --muted: #5d6760;
+      --faint: #ece8dc;
+      --line: #d8ded5;
       --green: #174936;
-      --green-2: #eef5ef;
+      --green-dark: #102f25;
+      --green-soft: #e9f2eb;
       --blue: #245b73;
+      --blue-soft: #e4eef3;
       --copper: #a65e2d;
-      --copper-2: #f2e2d5;
-      --white: #ffffff;
-      --shadow: 0 18px 44px rgba(23, 33, 28, .08);
+      --copper-soft: #f1e0d2;
+      --stone: #898f88;
+      --shadow: 0 24px 70px rgba(23, 33, 28, .12);
     }
 
     * {
@@ -26,10 +30,10 @@
 
     body {
       margin: 0;
-      background: #eceee8;
+      background: #e8ebe4;
       color: var(--ink);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      line-height: 1.42;
+      line-height: 1.36;
       letter-spacing: 0;
     }
 
@@ -41,12 +45,12 @@
     .toolbar {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       justify-content: center;
       gap: 10px;
       padding: 12px;
-      background: rgba(236, 238, 232, .92);
+      background: rgba(232, 235, 228, .92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -58,7 +62,7 @@
       justify-content: center;
       border: 1px solid var(--line);
       border-radius: 6px;
-      background: var(--white);
+      background: #fff;
       color: var(--ink);
       padding: 9px 13px;
       font-size: 14px;
@@ -70,39 +74,48 @@
     .button.primary {
       background: var(--green);
       border-color: var(--green);
-      color: var(--white);
+      color: #fff;
     }
 
-    .page {
-      width: min(1220px, calc(100% - 28px));
-      margin: 24px auto 44px;
-      background: var(--paper);
+    .poster-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 28px 18px 48px;
+    }
+
+    body.capture {
+      background: #fff;
+    }
+
+    body.capture .toolbar {
+      display: none;
+    }
+
+    body.capture .poster-wrap {
+      padding: 0;
+      overflow: visible;
+    }
+
+    .poster {
+      position: relative;
+      width: 1360px;
+      min-height: 2060px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--sheet);
+      border: 2px solid #141a16;
       box-shadow: var(--shadow);
-      border: 1px solid var(--line);
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: .92fr 1.08fr;
-      min-height: 420px;
-      border-bottom: 12px solid var(--green);
-    }
-
-    .hero-copy {
-      padding: 54px 54px 38px;
-    }
-
-    .mark {
-      display: inline-grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      margin-bottom: 24px;
-      border-radius: 50%;
-      background: var(--green);
-      color: var(--white);
-      font-weight: 900;
-      font-size: 22px;
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 11%, rgba(166, 94, 45, .07), transparent 24%),
+        radial-gradient(circle at 84% 16%, rgba(36, 91, 115, .06), transparent 26%),
+        linear-gradient(90deg, rgba(23, 73, 54, .035), transparent 36%, rgba(166, 94, 45, .03));
     }
 
     h1,
@@ -112,230 +125,358 @@
       margin-top: 0;
     }
 
-    h1 {
-      margin-bottom: 16px;
-      color: var(--green);
+    h1,
+    h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 70px;
-      line-height: .94;
-      font-weight: 700;
       letter-spacing: 0;
     }
 
-    .subhead {
-      margin-bottom: 26px;
-      color: var(--copper);
-      font-size: 18px;
-      font-weight: 850;
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      min-height: 520px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-copy {
+      padding: 54px 0 36px 58px;
+    }
+
+    .mark-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 34px;
+      color: var(--green);
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: .12em;
+      letter-spacing: .06em;
+    }
+
+    .mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(23, 73, 54, .18);
+    }
+
+    .mark svg {
+      width: 31px;
+      height: 31px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      max-width: 540px;
+      color: var(--green);
+      font-size: 84px;
+      line-height: .92;
+      font-weight: 700;
+    }
+
+    .subhead {
+      margin-bottom: 21px;
+      color: var(--copper);
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .13em;
     }
 
     .lede {
       max-width: 500px;
-      color: #37443d;
-      font-size: 20px;
-      line-height: 1.55;
+      margin-bottom: 28px;
+      color: #31423a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.42;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .74);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 760;
     }
 
     .hero-art {
       position: relative;
-      min-height: 420px;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(251, 250, 246, .35), rgba(251, 250, 246, .9)),
-        #f7f4ec;
+      min-height: 520px;
+      padding: 30px 44px 0 12px;
     }
 
-    .hero-art svg {
-      width: 100%;
-      height: 100%;
-      min-height: 420px;
-      display: block;
+    .map-backdrop {
+      position: absolute;
+      inset: 20px 30px 0 0;
+      opacity: .78;
+    }
+
+    .cart-stage {
+      position: relative;
+      z-index: 2;
+      margin-top: 52px;
+      margin-left: 22px;
+      width: 650px;
+      height: 400px;
+    }
+
+    .callout {
+      position: absolute;
+      z-index: 3;
+      display: grid;
+      gap: 3px;
+      padding: 15px 18px;
+      border-radius: 5px;
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(23, 33, 28, .16);
+    }
+
+    .callout small {
+      color: rgba(255, 255, 255, .78);
+      font-size: 13px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .callout strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      line-height: 1.05;
+    }
+
+    .callout.station {
+      top: 50px;
+      right: 34px;
+    }
+
+    .callout.partner {
+      right: 80px;
+      bottom: 22px;
+      background: #7f311f;
     }
 
     .proof-bar {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 1.1fr repeat(8, 1fr);
-      background: var(--green);
-      color: var(--white);
+      grid-template-columns: 1.05fr 1.05fr 1fr 1fr 1fr 1fr 1.16fr;
+      background: linear-gradient(90deg, #102f25, var(--green));
+      color: #fff;
       border-bottom: 1px solid var(--line);
     }
 
-    .proof-heading,
     .proof-item {
-      min-height: 142px;
+      min-height: 138px;
       display: grid;
       align-content: center;
-      border-right: 1px solid rgba(255, 255, 255, .28);
-      padding: 16px;
+      padding: 18px 17px;
+      border-right: 1px solid rgba(255, 255, 255, .26);
       text-align: center;
     }
 
-    .proof-heading {
-      text-align: left;
-      font-size: 24px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .08em;
+    .proof-item:last-child {
+      border-right: 0;
+    }
+
+    .proof-icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .proof-icon svg {
+      width: 30px;
+      height: 30px;
     }
 
     .proof-item strong {
       display: block;
-      margin-bottom: 5px;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .proof-item .tight {
       font-size: 21px;
-      line-height: 1.05;
+      white-space: normal;
     }
 
     .proof-item span {
-      color: rgba(255, 255, 255, .82);
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, .83);
       font-size: 13px;
       line-height: 1.25;
     }
 
-    .proof-item em {
+    .proof-item b {
       display: block;
-      margin-top: 9px;
-      color: #f3c28b;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-style: italic;
+      margin-top: 7px;
+      color: #f5c38a;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
     }
 
-    .claim-note {
-      padding: 12px 54px;
-      color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      border-bottom: 1px solid var(--line);
+    .body {
+      position: relative;
+      z-index: 1;
+      padding: 34px 46px 28px;
     }
 
-    .section {
-      padding: 34px 54px;
-      border-bottom: 1px solid var(--line);
+    .rule {
+      height: 1px;
+      margin: 0 0 25px;
+      background: var(--line);
     }
 
-    .two-col {
+    .main-grid {
       display: grid;
-      grid-template-columns: .72fr 1.28fr;
-      gap: 34px;
-    }
-
-    .three-col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: 390px 1fr;
+      gap: 36px;
+      align-items: start;
     }
 
     h2 {
       margin-bottom: 18px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 34px;
-      line-height: 1.1;
       color: var(--ink);
-      letter-spacing: 0;
+      font-size: 34px;
+      line-height: 1.06;
     }
 
     h3 {
-      margin-bottom: 7px;
-      font-size: 17px;
-      line-height: 1.2;
-      letter-spacing: 0;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.16;
     }
 
-    .reason-list {
-      display: grid;
-      gap: 15px;
+    p {
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .reason {
+    .why-list {
       display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 14px;
-      padding-bottom: 15px;
+      gap: 11px;
+    }
+
+    .why-item {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 13px;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .reason:last-child {
+    .why-item:last-child {
       border-bottom: 0;
-      padding-bottom: 0;
     }
 
-    .icon {
-      width: 42px;
-      height: 42px;
+    .round-icon {
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border: 2px solid var(--green);
       border-radius: 50%;
       color: var(--green);
-      font-weight: 900;
     }
 
-    .reason p,
-    .panel p,
-    td,
-    .step p {
-      color: var(--muted);
-      font-size: 14px;
+    .round-icon svg {
+      width: 22px;
+      height: 22px;
     }
 
-    .label {
-      display: inline-flex;
-      margin-left: 8px;
-      color: var(--copper);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 12px;
-      font-style: italic;
-    }
-
-    .option-card {
+    .map-card {
       border: 1px solid var(--line);
-      background: var(--white);
+      background: rgba(255, 255, 255, .74);
+      box-shadow: 0 12px 28px rgba(23, 33, 28, .04);
     }
 
-    .map-panel {
-      border: 1px solid var(--line);
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .96)),
-        var(--white);
-      box-shadow: 0 12px 28px rgba(23, 33, 28, .05);
-    }
-
-    .map-shell {
+    .map-header {
       display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 18px;
-      padding: 16px;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      padding: 19px 22px 10px;
+    }
+
+    .map-header p {
+      margin-bottom: 0;
+      max-width: 610px;
+    }
+
+    .map-label {
+      color: var(--copper);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 146px 1fr;
+      gap: 14px;
+      padding: 8px 16px 16px;
     }
 
     .legend {
       display: grid;
-      gap: 10px;
+      gap: 9px;
       align-content: start;
+      padding-top: 4px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 720;
     }
 
     .legend-row {
       display: grid;
-      grid-template-columns: 20px 1fr;
+      grid-template-columns: 18px 1fr;
       gap: 8px;
       align-items: center;
     }
 
     .dot {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 2px solid currentColor;
-      background: var(--white);
+      background: #fff;
     }
 
     .dot.recommended {
+      color: var(--green);
       background: var(--green);
-      border-color: var(--green);
     }
 
     .dot.potential {
@@ -347,23 +488,23 @@
     }
 
     .dot.blocked {
-      color: #8b918b;
-      background: #8b918b;
+      color: var(--stone);
+      background: var(--stone);
     }
 
     .map-note {
-      margin-top: 6px;
-      padding-top: 10px;
+      margin-top: 4px;
+      padding-top: 9px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 12px;
-      font-style: italic;
+      font-size: 11px;
+      line-height: 1.32;
     }
 
     .site-map {
       width: 100%;
-      min-height: 290px;
+      height: 356px;
       display: block;
       border: 1px solid var(--line);
       background: #f8f6ef;
@@ -372,93 +513,67 @@
     .location-table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--white);
+      background: #fff;
     }
 
     .location-table th,
     .location-table td {
       border: 1px solid var(--line);
-      padding: 9px 10px;
+      padding: 8px 10px;
       text-align: left;
       vertical-align: top;
-      font-size: 12.5px;
       color: var(--muted);
+      font-size: 12px;
+      line-height: 1.22;
     }
 
     .location-table th {
       background: var(--green);
-      color: var(--white);
+      color: #fff;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: .04em;
-      font-size: 12px;
+      letter-spacing: .06em;
     }
 
     .location-table td:first-child {
-      width: 36px;
+      width: 32px;
       color: var(--green);
       font-weight: 900;
     }
 
     .status {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
       color: var(--copper);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      font-style: italic;
       white-space: nowrap;
     }
 
-    .option-map {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .option-map th,
-    .option-map td {
-      border: 1px solid var(--line);
-      padding: 12px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .option-map th {
-      background: var(--green);
-      color: var(--white);
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-    }
-
-    .option-map td:first-child {
-      color: var(--ink);
-      font-weight: 850;
-      width: 19%;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-
-    li {
-      margin: 5px 0;
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 372px 390px 1fr;
+      gap: 18px;
+      margin-top: 28px;
     }
 
     .panel {
-      min-height: 230px;
+      min-height: 382px;
       border: 1px solid var(--line);
-      background: rgba(255, 255, 255, .72);
-      padding: 20px;
+      background: rgba(255, 255, 255, .82);
+      padding: 19px 20px;
+      box-shadow: 0 8px 22px rgba(23, 33, 28, .035);
     }
 
     .panel h2 {
-      margin-bottom: 10px;
-      font-size: 25px;
+      margin-bottom: 11px;
+      font-size: 26px;
     }
 
     .gate {
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 12px;
-      padding: 13px 0;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--line);
     }
 
@@ -466,10 +581,19 @@
       border-bottom: 0;
     }
 
-    .gate .icon {
-      width: 34px;
-      height: 34px;
-      font-size: 14px;
+    .gate .round-icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    .gate .round-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .gate p {
+      margin-bottom: 0;
+      font-size: 12px;
     }
 
     .scenario-table,
@@ -477,7 +601,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 12px;
-      background: var(--white);
+      background: #fff;
     }
 
     .scenario-table th,
@@ -485,138 +609,186 @@
     .sources-table th,
     .sources-table td {
       border: 1px solid var(--line);
-      padding: 10px;
+      padding: 9px;
       text-align: left;
       vertical-align: top;
-      font-size: 13px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.24;
     }
 
     .scenario-table th,
     .sources-table th {
       background: var(--green);
-      color: var(--white);
+      color: #fff;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .metric-callout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mini-stat {
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: var(--green-soft);
+    }
+
+    .mini-stat strong {
+      display: block;
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .mini-stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.18;
     }
 
     .roadmap {
+      position: relative;
       display: grid;
-      gap: 12px;
+      gap: 0;
+      margin-top: 7px;
+    }
+
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 9px;
+      bottom: 18px;
+      width: 2px;
+      background: var(--green);
     }
 
     .step {
+      position: relative;
       display: grid;
-      grid-template-columns: 90px 1fr;
-      gap: 14px;
-      padding-bottom: 13px;
-      border-bottom: 1px solid var(--line);
+      grid-template-columns: 76px 1fr;
+      gap: 15px;
+      padding: 0 0 14px 0;
+      min-height: 62px;
     }
 
-    .step:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
+    .step::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--sheet);
     }
 
     .step strong {
+      padding-left: 31px;
       color: var(--green);
+      font-size: 12px;
+      line-height: 1.1;
     }
 
-    .next-steps {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 24px;
+    .step p {
+      margin-bottom: 0;
+      font-size: 12px;
     }
 
-    .numbered {
-      counter-reset: item;
+    .footer {
       display: grid;
-      gap: 10px;
+      grid-template-columns: 430px 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .next {
+      border: 1px solid var(--line);
+      background: var(--green-soft);
+      padding: 18px 20px;
+    }
+
+    .next h2 {
+      margin-bottom: 10px;
+      font-size: 27px;
+    }
+
+    .next ol {
       margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .numbered li {
-      counter-increment: item;
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 10px;
-      margin: 0;
+      padding-left: 22px;
       color: var(--muted);
     }
 
-    .numbered li::before {
-      content: counter(item);
-      width: 26px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--green);
-      color: var(--white);
+    .next li {
+      margin: 7px 0;
       font-size: 13px;
-      font-weight: 900;
     }
 
-    .footer-note {
+    .sources {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .83);
+      padding: 18px 20px 15px;
+    }
+
+    .sources h2 {
+      margin-bottom: 8px;
+      font-size: 27px;
+    }
+
+    .disclaimer {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       gap: 20px;
-      padding: 18px 54px 24px;
+      padding: 14px 46px 24px;
       color: var(--muted);
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
+      font-size: 12px;
+      border-top: 1px solid var(--line);
     }
 
     @media (max-width: 900px) {
-      .hero,
-      .two-col,
-      .three-col,
-      .next-steps {
-        grid-template-columns: 1fr;
+      .poster-wrap {
+        padding: 16px 0 34px;
       }
 
-      .proof-bar {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .proof-heading {
-        grid-column: 1 / -1;
-      }
-
-      .map-shell {
-        grid-template-columns: 1fr;
-      }
-
-      h1 {
-        font-size: 46px;
-      }
-
-      .hero-copy,
-      .section,
-      .claim-note,
-      .footer-note {
-        padding-left: 22px;
-        padding-right: 22px;
+      .poster {
+        transform-origin: top left;
       }
     }
 
     @media print {
       body {
-        background: var(--white);
+        background: #fff;
       }
 
       .toolbar {
         display: none;
       }
 
-      .page {
+      .poster-wrap {
+        padding: 0;
+        overflow: visible;
+      }
+
+      .poster {
         width: 100%;
+        min-height: 0;
         margin: 0;
         border: 0;
         box-shadow: none;
-      }
-
-      .section {
-        break-inside: avoid;
       }
     }
   </style>
@@ -628,218 +800,328 @@
     <a class="button" href="edison-park-coffee-cart-brief.png">Download PNG</a>
   </div>
 
-  <main class="page">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="mark">C</div>
-        <h1>Edison Park Morning Coffee Cart</h1>
-        <div class="subhead">A proposal for Moretti's</div>
-        <p class="lede">A low-friction, low-overhead morning coffee cart pilot for Edison Park Metra commuters, built to validate demand before anyone commits to a full coffee shop.</p>
-      </div>
-      <div class="hero-art" aria-label="Illustrated coffee cart and station area">
-        <svg viewBox="0 0 760 420" role="img" aria-labelledby="brief-art-title brief-art-desc">
-          <title id="brief-art-title">Coffee cart near Edison Park Metra</title>
-          <desc id="brief-art-desc">A polished green coffee cart over a station-area map motif, with Edison Park Metra and N Olmstead Ave labels.</desc>
-          <rect width="760" height="420" fill="#f7f4ec"></rect>
-          <path d="M392 0 L742 0 L742 420 L392 420 Z" fill="#f2f4ef"></path>
-          <path d="M410 28 H735 M410 76 H735 M410 124 H735 M410 172 H735 M410 220 H735 M410 268 H735 M410 316 H735 M410 364 H735" stroke="#d9ded5" stroke-width="1.5"></path>
-          <path d="M440 0 V420 M488 0 V420 M536 0 V420 M584 0 V420 M632 0 V420 M680 0 V420" stroke="#d9ded5" stroke-width="1.5"></path>
-          <path d="M538 -30 C578 68 614 148 772 238" fill="none" stroke="#dfeaf0" stroke-width="46" stroke-linecap="round"></path>
-          <path d="M538 -30 C578 68 614 148 772 238" fill="none" stroke="#245b73" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 12"></path>
-          <g transform="translate(470 58)">
-            <circle cx="0" cy="0" r="32" fill="#245b73"></circle>
-            <rect x="-13" y="-10" width="26" height="26" rx="5" fill="#fff"></rect>
-            <circle cx="-8" cy="22" r="4" fill="#fff"></circle>
-            <circle cx="8" cy="22" r="4" fill="#fff"></circle>
-            <text x="45" y="-5" fill="#245b73" font-size="20" font-weight="900">Edison Park</text>
-            <text x="45" y="20" fill="#245b73" font-size="18" font-weight="800">Metra</text>
-          </g>
-          <text x="480" y="322" fill="#37443d" font-size="18" font-weight="800">Edison Park station area</text>
-          <g transform="translate(116 94)">
-            <path d="M0 96 L394 96 L342 10 L52 10 Z" fill="#174936"></path>
-            <path d="M42 10 H354" stroke="#fbfaf6" stroke-width="5" stroke-linecap="round"></path>
-            <rect x="36" y="96" width="322" height="178" rx="10" fill="#174936"></rect>
-            <rect x="62" y="120" width="270" height="92" rx="8" fill="#24553f"></rect>
-            <rect x="98" y="140" width="74" height="54" rx="6" fill="#fbfaf6"></rect>
-            <rect x="196" y="140" width="36" height="54" rx="6" fill="#fbfaf6"></rect>
-            <rect x="254" y="140" width="46" height="54" rx="6" fill="#fbfaf6"></rect>
-            <rect x="128" y="228" width="138" height="42" rx="6" fill="#fbfaf6"></rect>
-            <text x="197" y="255" text-anchor="middle" fill="#174936" font-size="20" font-weight="900">COFFEE</text>
-            <circle cx="92" cy="298" r="32" fill="#17211c"></circle>
-            <circle cx="306" cy="298" r="32" fill="#17211c"></circle>
-            <circle cx="92" cy="298" r="14" fill="#fbfaf6"></circle>
-            <circle cx="306" cy="298" r="14" fill="#fbfaf6"></circle>
-            <rect x="64" y="274" width="268" height="14" rx="7" fill="#a65e2d"></rect>
-          </g>
-          <g transform="translate(574 178)">
-            <path d="M0 0 C32 -30 84 -30 116 0 C146 28 146 82 116 112 C84 142 32 142 0 112 C-30 82 -30 28 0 0Z" fill="#a65e2d"></path>
-            <path d="M42 38 H76 V76 H42 Z" fill="#fff"></path>
-            <path d="M48 38 C48 20 72 20 72 38" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"></path>
-          </g>
-        </svg>
-      </div>
-    </section>
-
-    <section class="proof-bar" aria-label="Proof at a glance">
-      <div class="proof-heading">Proof<br>at-a-glance</div>
-      <div class="proof-item"><strong>6730 North Olmstead</strong><span>Edison Park Metra address</span><em>Verified</em></div>
-      <div class="proof-item"><strong>6727 N Olmsted</strong><span>Moretti's Edison Park address</span><em>Verified</em></div>
-      <div class="proof-item"><strong>~5:11 AM</strong><span>First early inbound UP-NW stop in current source</span><em>Verified</em></div>
-      <div class="proof-item"><strong>11,558</strong><span>Edison Park population</span><em>Verified</em></div>
-      <div class="proof-item"><strong>4,681</strong><span>Edison Park households</span><em>Verified</em></div>
-      <div class="proof-item"><strong>$128,066</strong><span>Median household income</span><em>Verified</em></div>
-      <div class="proof-item"><strong>5.7M</strong><span>UP-NW annual riders, 2025 line-level</span><em>Verified</em></div>
-      <div class="proof-item"><strong>1,442</strong><span>2018 Edison Park weekday movements</span><em>Verified</em></div>
-    </section>
-
-    <div class="claim-note">Prepared for partner discussion. Figures are sourced below; operating details remain provisional until confirmed with the city, partner, suppliers, and insurer.</div>
-
-    <section class="section two-col">
-      <div>
-        <h2>Why a cart, not a shop?</h2>
-        <div class="reason-list">
-          <div class="reason"><div class="icon">1</div><div><h3>Speed to value</h3><p>Lower capital and faster launch to test the morning commuter window. <span class="label">Planning rationale</span></p></div></div>
-          <div class="reason"><div class="icon">2</div><div><h3>Lower overhead</h3><p>No storefront lease before demand is proven. <span class="label">Core rationale</span></p></div></div>
-          <div class="reason"><div class="icon">3</div><div><h3>Right where demand is</h3><p>Positioned for station-edge convenience if location permission is secured. <span class="label">Approval gate</span></p></div></div>
-          <div class="reason"><div class="icon">4</div><div><h3>Flexible and scalable</h3><p>Pilot, learn, adjust, extend, or shut down before scaling. <span class="label">Planning rationale</span></p></div></div>
-          <div class="reason"><div class="icon">5</div><div><h3>Complementary to Moretti's</h3><p>Targets off-peak morning visibility and neighborhood goodwill. <span class="label">Partner upside</span></p></div></div>
-        </div>
-      </div>
-      <div>
-        <h2>Station-area pilot map</h2>
-        <div class="map-panel">
-          <div class="map-shell">
-            <div class="legend">
-              <div class="legend-row"><span class="dot recommended"></span><span>Recommended first path</span></div>
-              <div class="legend-row"><span class="dot potential"></span><span>Potential if approved</span></div>
-              <div class="legend-row"><span class="dot lower"></span><span>Lower viability</span></div>
-              <div class="legend-row"><span class="dot blocked"></span><span>Do not assume</span></div>
-              <div class="map-note">Illustrative, not a survey. Final placement requires written partner/property and city approval.</div>
+  <div class="poster-wrap">
+    <main class="poster" aria-label="Edison Park morning coffee cart proposal infographic">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="mark-row">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M7 14h15v5a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6v-5Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"></path>
+                <path d="M22 15h3a3 3 0 0 1 0 6h-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                <path d="M11 9c-1.1-1.3-1.1-2.4 0-3.6M16 9c-1.1-1.3-1.1-2.4 0-3.6M21 9c-1.1-1.3-1.1-2.4 0-3.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></path>
+                <path d="M6 25h19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+              </svg>
             </div>
-            <svg class="site-map" viewBox="0 0 660 330" role="img" aria-labelledby="site-map-title site-map-desc">
-              <title id="site-map-title">Illustrative Edison Park station-area pilot map</title>
-              <desc id="site-map-desc">A schematic map showing possible coffee cart placement options near Edison Park Metra and North Olmstead Avenue.</desc>
-              <rect width="660" height="330" fill="#f8f6ef"></rect>
-              <path d="M28 46 H632 M28 92 H632 M28 138 H632 M28 184 H632 M28 230 H632 M28 276 H632" stroke="#deded4" stroke-width="1"></path>
-              <path d="M82 18 V312 M142 18 V312 M202 18 V312 M262 18 V312 M322 18 V312 M382 18 V312 M442 18 V312 M502 18 V312 M562 18 V312" stroke="#deded4" stroke-width="1"></path>
-              <path d="M405 -28 L494 358" stroke="#dfe6e2" stroke-width="54" stroke-linecap="round"></path>
-              <path d="M430 -28 L519 358" stroke="#dfe6e2" stroke-width="54" stroke-linecap="round"></path>
-              <path d="M404 -28 L493 358 M430 -28 L519 358" stroke="#7f9197" stroke-width="3" stroke-linecap="round"></path>
-              <path d="M70 258 H600" stroke="#cdb8a6" stroke-width="34" stroke-linecap="round"></path>
-              <path d="M70 258 H600" stroke="#a65e2d" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 12"></path>
-              <text x="507" y="37" transform="rotate(77 507 37)" fill="#5f6861" font-size="16" font-weight="800">N OLMSTEAD AVE</text>
-              <text x="92" y="251" fill="#5f6861" font-size="14" font-weight="800">W DEVON AVE</text>
-              <rect x="246" y="48" width="148" height="84" rx="4" fill="#e8e4da" stroke="#d5d0c5"></rect>
-              <text x="320" y="83" text-anchor="middle" fill="#174936" font-size="15" font-weight="900">EDISON PARK</text>
-              <text x="320" y="104" text-anchor="middle" fill="#174936" font-size="15" font-weight="900">METRA</text>
-              <path d="M246 132 L394 132 L380 160 L260 160 Z" fill="#d8d3c8"></path>
-              <rect x="188" y="52" width="52" height="70" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
-              <rect x="132" y="162" width="86" height="56" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
-              <rect x="410" y="166" width="86" height="54" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
-              <rect x="180" y="265" width="116" height="40" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
-              <rect x="460" y="254" width="92" height="48" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
-              <g>
-                <circle cx="356" cy="142" r="20" fill="#174936"></circle>
-                <text x="356" y="149" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">A</text>
-                <circle cx="474" cy="150" r="20" fill="#245b73"></circle>
-                <text x="474" y="157" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">B</text>
-                <circle cx="322" cy="196" r="20" fill="#245b73"></circle>
-                <text x="322" y="203" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">C</text>
-                <circle cx="216" cy="132" r="20" fill="#a65e2d"></circle>
-                <text x="216" y="139" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">D</text>
-                <circle cx="224" cy="254" r="20" fill="#a65e2d"></circle>
-                <text x="224" y="261" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">E</text>
-                <circle cx="534" cy="284" r="20" fill="#8b918b"></circle>
-                <text x="534" y="291" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">F</text>
-              </g>
-              <path d="M336 128 C338 98 354 82 386 78" fill="none" stroke="#174936" stroke-width="3" stroke-dasharray="7 7"></path>
-              <path d="M374 146 C407 144 437 146 454 150" fill="none" stroke="#245b73" stroke-width="3" stroke-dasharray="7 7"></path>
-            </svg>
+            <span>Morning Coffee Cart</span>
           </div>
-          <table class="location-table">
-            <thead><tr><th></th><th>Candidate placement</th><th>Status</th><th>Why it matters</th></tr></thead>
-            <tbody>
-              <tr><td>A</td><td>Station entrance / desire-line edge</td><td><span class="status">Recommended</span></td><td>Best commuter visibility if property and city permissions work.</td></tr>
-              <tr><td>B</td><td>East sidewalk along N Olmstead Ave</td><td><span class="status">Potential</span></td><td>High foot traffic, but public-way clearance and approval must be confirmed.</td></tr>
-              <tr><td>C</td><td>South side near crosswalk to platform</td><td><span class="status">Potential</span></td><td>Natural pre-board queue area if it preserves access and safety.</td></tr>
-              <tr><td>D</td><td>West side along station building</td><td><span class="status">Lower viability</span></td><td>May be less direct to commuter flow and closer to property constraints.</td></tr>
-              <tr><td>E</td><td>South parking-lot edge</td><td><span class="status">Lower viability</span></td><td>Vehicle movement and visibility tradeoffs.</td></tr>
-              <tr><td>F</td><td>Off-site private parcel</td><td><span class="status">Do not assume</span></td><td>Only useful if it still captures the morning commute path.</td></tr>
-            </tbody>
-          </table>
+          <h1>Edison Park Coffee Cart</h1>
+          <div class="subhead">A proposal for Moretti's</div>
+          <p class="lede">Bring fast, low-overhead morning coffee to Edison Park Metra commuters with a partner-friendly pilot that validates demand before any storefront commitment.</p>
+          <div class="hero-meta">
+            <span class="meta-chip">30-day proof of concept</span>
+            <span class="meta-chip">Station-edge morning window</span>
+            <span class="meta-chip">Approvals before spending</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Illustrated cart over Edison Park station map">
+          <svg class="map-backdrop" viewBox="0 0 730 480" role="img" aria-labelledby="hero-map-title hero-map-desc">
+            <title id="hero-map-title">Edison Park station-area map motif</title>
+            <desc id="hero-map-desc">A simplified map motif with train tracks, streets, and station labels.</desc>
+            <rect width="730" height="480" fill="#f8f6ef"></rect>
+            <path d="M28 44H704M28 92H704M28 140H704M28 188H704M28 236H704M28 284H704M28 332H704M28 380H704M28 428H704" stroke="#deded4" stroke-width="1.4"></path>
+            <path d="M72 18V462M128 18V462M184 18V462M240 18V462M296 18V462M352 18V462M408 18V462M464 18V462M520 18V462M576 18V462M632 18V462" stroke="#deded4" stroke-width="1.4"></path>
+            <path d="M428 -34 545 520" stroke="#e2ebee" stroke-width="68" stroke-linecap="round"></path>
+            <path d="M456 -34 573 520" stroke="#e2ebee" stroke-width="68" stroke-linecap="round"></path>
+            <path d="M428 -34 545 520M456 -34 573 520" stroke="#78909b" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M74 366H690" stroke="#d6c0aa" stroke-width="36" stroke-linecap="round"></path>
+            <path d="M74 366H690" stroke="#a65e2d" stroke-width="4" stroke-linecap="round" stroke-dasharray="13 13"></path>
+            <rect x="235" y="104" width="166" height="92" rx="4" fill="#e8e2d7" stroke="#d5d0c5"></rect>
+            <text x="318" y="144" text-anchor="middle" fill="#174936" font-size="19" font-weight="900">EDISON PARK</text>
+            <text x="318" y="170" text-anchor="middle" fill="#174936" font-size="17" font-weight="900">METRA</text>
+            <text x="586" y="82" transform="rotate(78 586 82)" fill="#58645d" font-size="18" font-weight="900">N OLMSTEAD AVE</text>
+            <text x="118" y="355" fill="#58645d" font-size="16" font-weight="900">W DEVON AVE</text>
+          </svg>
+
+          <div class="callout station">
+            <small>Station anchor</small>
+            <strong>Edison Park Metra</strong>
+          </div>
+          <div class="callout partner">
+            <small>First partner target</small>
+            <strong>Moretti's Edison Park</strong>
+          </div>
+
+          <svg class="cart-stage" viewBox="0 0 650 400" role="img" aria-labelledby="cart-title cart-desc">
+            <title id="cart-title">Green morning coffee cart</title>
+            <desc id="cart-desc">A polished green mobile coffee cart with equipment, canopy, counter, menu board, and wheels.</desc>
+            <ellipse cx="330" cy="352" rx="235" ry="30" fill="rgba(23,33,28,.16)"></ellipse>
+            <g transform="translate(76 40)">
+              <path d="M54 76H504L458 10H100Z" fill="#123528"></path>
+              <path d="M100 10H458L504 76H54Z" fill="#174936"></path>
+              <path d="M98 10H458" stroke="#f5efe2" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M42 76H516" stroke="#102f25" stroke-width="8" stroke-linecap="round"></path>
+              <rect x="82" y="76" width="376" height="210" rx="12" fill="#174936"></rect>
+              <rect x="108" y="108" width="314" height="106" rx="8" fill="#24553f"></rect>
+              <rect x="120" y="118" width="118" height="78" rx="8" fill="#111b17"></rect>
+              <rect x="133" y="133" width="92" height="45" rx="5" fill="#1e2722"></rect>
+              <circle cx="151" cy="184" r="5" fill="#f2efe7"></circle>
+              <circle cx="180" cy="184" r="5" fill="#f2efe7"></circle>
+              <circle cx="209" cy="184" r="5" fill="#f2efe7"></circle>
+              <rect x="263" y="122" width="32" height="72" rx="5" fill="#f7f1e5"></rect>
+              <rect x="311" y="132" width="38" height="62" rx="5" fill="#f7f1e5"></rect>
+              <rect x="366" y="114" width="34" height="80" rx="5" fill="#f7f1e5"></rect>
+              <path d="M114 96H427" stroke="#a65e2d" stroke-width="12" stroke-linecap="round"></path>
+              <rect x="142" y="226" width="260" height="46" rx="5" fill="#f5efe2"></rect>
+              <text x="272" y="255" text-anchor="middle" fill="#174936" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700">MORNING COFFEE</text>
+              <rect x="440" y="120" width="54" height="122" rx="6" fill="#111b17"></rect>
+              <path d="M453 143H482M453 164H482M453 185H482M453 206H482" stroke="#f5efe2" stroke-width="3" stroke-linecap="round"></path>
+              <rect x="64" y="286" width="430" height="15" rx="8" fill="#a65e2d"></rect>
+              <circle cx="145" cy="322" r="40" fill="#10221c"></circle>
+              <circle cx="145" cy="322" r="22" fill="#f5efe2"></circle>
+              <circle cx="145" cy="322" r="8" fill="#10221c"></circle>
+              <circle cx="421" cy="322" r="40" fill="#10221c"></circle>
+              <circle cx="421" cy="322" r="22" fill="#f5efe2"></circle>
+              <circle cx="421" cy="322" r="8" fill="#10221c"></circle>
+              <rect x="510" y="154" width="20" height="132" rx="8" fill="#174936"></rect>
+              <path d="M530 166c48 13 58 48 29 84-11 14-25 21-42 22" fill="#e8f2eb"></path>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="proof-bar" aria-label="Proof at a glance">
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.1 7-11a7 7 0 0 0-14 0c0 5.9 7 11 7 11Z" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"></circle></svg></span>
+          <strong class="tight">6730 North Olmstead</strong>
+          <span>Edison Park Metra address</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 10h16v10H4V10Z" stroke="currentColor" stroke-width="2"></path><path d="M3 10l2-5h14l2 5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M8 20v-5h4v5" stroke="currentColor" stroke-width="2"></path></svg></span>
+          <strong class="tight">6727 N Olmsted</strong>
+          <span>Moretti's Edison Park address</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle><path d="M12 7v5l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+          <strong>~5:11 AM</strong>
+          <span>Early inbound UP-NW stop in current schedule</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V9l7-5 7 5v11" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M9 20v-7h6v7" stroke="currentColor" stroke-width="2"></path></svg></span>
+          <strong>11,558</strong>
+          <span>Edison Park residents</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="2"></path><path d="M8 20v-8h8v8" stroke="currentColor" stroke-width="2"></path></svg></span>
+          <strong>4,681</strong>
+          <span>Edison Park households</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle><path d="M12 6v12M15.5 9c-.6-1-1.8-1.6-3.3-1.6-1.7 0-3 .8-3 2.1 0 1.4 1.5 1.8 3.2 2.2 1.7.4 3.3.9 3.3 2.4 0 1.4-1.3 2.4-3.4 2.4-1.6 0-2.9-.6-3.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+          <strong>$128,066</strong>
+          <span>Edison Park median household income</span>
+          <b>Verified</b>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10a3 3 0 0 1 3 3v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2"></path><path d="M8 19l-2 2M16 19l2 2M7 9h10M8 14h.01M16 14h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+          <strong>5,737,000</strong>
+          <span>UP-NW annual riders in 2025, up 11% from 2024</span>
+          <b>Verified</b>
+        </div>
+      </section>
+
+      <div class="body">
+        <div class="main-grid">
+          <section>
+            <h2>Why a cart, not a shop?</h2>
+            <div class="why-list">
+              <div class="why-item">
+                <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle></svg></div>
+                <div><h3>Fast to test</h3><p>Focuses on the morning commuter window without a long storefront buildout.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M16 8c-.7-1-2-1.5-3.6-1.5-1.9 0-3.4.9-3.4 2.4s1.6 2 3.5 2.4c1.9.4 3.7 1 3.7 2.7s-1.6 3-4 3c-1.8 0-3.3-.7-4.2-1.9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+                <div><h3>Lower overhead</h3><p>Validates demand before rent, buildout, and fixed payroll obligations.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.1 7-11a7 7 0 0 0-14 0c0 5.9 7 11 7 11Z" stroke="currentColor" stroke-width="2"></path><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"></circle></svg></div>
+                <div><h3>Station-edge convenience</h3><p>Designed around the path commuters already use before boarding.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+                <div><h3>Flexible and scalable</h3><p>Run, revise, extend, or stop based on measured pilot results.</p></div>
+              </div>
+              <div class="why-item">
+                <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8M6 8h12M7 16h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M5 20h14l-1-16H6L5 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+                <div><h3>Complements Moretti's</h3><p>Adds morning visibility and neighborhood goodwill without changing dinner operations.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="map-card">
+            <div class="map-header">
+              <div>
+                <h2>Station-area pilot map</h2>
+                <p>Best first hypothesis: station-edge visibility near the commuter desire line, subject to written location approval, public-way review, accessibility clearance, and insurance.</p>
+              </div>
+              <div class="map-label">Illustrative, not a survey</div>
+            </div>
+            <div class="map-layout">
+              <div class="legend">
+                <div class="legend-row"><span class="dot recommended"></span><span>Recommended first path</span></div>
+                <div class="legend-row"><span class="dot potential"></span><span>Potential if approved</span></div>
+                <div class="legend-row"><span class="dot lower"></span><span>Lower viability</span></div>
+                <div class="legend-row"><span class="dot blocked"></span><span>Do not assume</span></div>
+                <div class="map-note">Final placement must be verified with the property owner, Metra or site authority where applicable, City of Chicago, and insurer before any public launch.</div>
+              </div>
+              <svg class="site-map" viewBox="0 0 760 356" role="img" aria-labelledby="site-map-title site-map-desc">
+                <title id="site-map-title">Illustrative Edison Park station-area options</title>
+                <desc id="site-map-desc">Schematic map with labeled A through F placement options near the station and Moretti's area.</desc>
+                <rect width="760" height="356" fill="#f8f6ef"></rect>
+                <path d="M28 42H732M28 88H732M28 134H732M28 180H732M28 226H732M28 272H732M28 318H732" stroke="#deded4" stroke-width="1.2"></path>
+                <path d="M78 18V338M138 18V338M198 18V338M258 18V338M318 18V338M378 18V338M438 18V338M498 18V338M558 18V338M618 18V338M678 18V338" stroke="#deded4" stroke-width="1.2"></path>
+                <path d="M458 -28L560 394" stroke="#dfe6e2" stroke-width="62" stroke-linecap="round"></path>
+                <path d="M488 -28L590 394" stroke="#dfe6e2" stroke-width="62" stroke-linecap="round"></path>
+                <path d="M458 -28L560 394M488 -28L590 394" stroke="#7f9197" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M58 266H704" stroke="#d8c3ad" stroke-width="34" stroke-linecap="round"></path>
+                <path d="M58 266H704" stroke="#a65e2d" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="12 13"></path>
+                <text x="618" y="40" transform="rotate(76 618 40)" fill="#5f6861" font-size="16" font-weight="900">N OLMSTEAD AVE</text>
+                <text x="86" y="255" fill="#5f6861" font-size="14" font-weight="900">W DEVON AVE</text>
+                <rect x="270" y="48" width="172" height="88" rx="4" fill="#e8e4da" stroke="#d5d0c5"></rect>
+                <text x="356" y="83" text-anchor="middle" fill="#174936" font-size="16" font-weight="900">EDISON PARK</text>
+                <text x="356" y="106" text-anchor="middle" fill="#174936" font-size="16" font-weight="900">METRA</text>
+                <path d="M270 136H442L426 166H286Z" fill="#d8d3c8"></path>
+                <rect x="184" y="54" width="62" height="76" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+                <rect x="128" y="162" width="96" height="58" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+                <rect x="468" y="168" width="96" height="56" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+                <rect x="190" y="276" width="120" height="44" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+                <rect x="548" y="264" width="104" height="48" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+                <circle cx="394" cy="144" r="22" fill="#174936"></circle>
+                <text x="394" y="152" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">A</text>
+                <circle cx="524" cy="152" r="22" fill="#245b73"></circle>
+                <text x="524" y="160" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">B</text>
+                <circle cx="356" cy="204" r="22" fill="#245b73"></circle>
+                <text x="356" y="212" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">C</text>
+                <circle cx="222" cy="136" r="22" fill="#a65e2d"></circle>
+                <text x="222" y="144" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">D</text>
+                <circle cx="240" cy="266" r="22" fill="#a65e2d"></circle>
+                <text x="240" y="274" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">E</text>
+                <circle cx="616" cy="292" r="22" fill="#8b918b"></circle>
+                <text x="616" y="300" text-anchor="middle" fill="#fff" font-size="19" font-weight="900">F</text>
+                <path d="M372 128C375 96 394 80 432 78" fill="none" stroke="#174936" stroke-width="3.4" stroke-dasharray="7 7"></path>
+                <path d="M414 148C455 144 492 146 506 151" fill="none" stroke="#245b73" stroke-width="3.4" stroke-dasharray="7 7"></path>
+              </svg>
+            </div>
+            <table class="location-table">
+              <thead><tr><th></th><th>Candidate placement</th><th>Status</th><th>Business reason</th></tr></thead>
+              <tbody>
+                <tr><td>A</td><td>Station entrance / commuter desire-line edge</td><td><span class="status">Recommended</span></td><td>Highest visibility if approvals, clearance, and safety work.</td></tr>
+                <tr><td>B</td><td>East side along N Olmstead Ave</td><td><span class="status">Potential</span></td><td>Strong pass-by logic; public-way requirements must be confirmed.</td></tr>
+                <tr><td>C</td><td>South side near crosswalk to platform</td><td><span class="status">Potential</span></td><td>Natural pre-board queue area if pedestrian access remains clear.</td></tr>
+                <tr><td>D</td><td>West station-side option</td><td><span class="status">Lower viability</span></td><td>May miss the strongest morning flow and add property constraints.</td></tr>
+                <tr><td>E</td><td>South parking-lot edge</td><td><span class="status">Lower viability</span></td><td>Vehicle movement and visibility tradeoffs.</td></tr>
+                <tr><td>F</td><td>Off-site private parcel</td><td><span class="status">Do not assume</span></td><td>Only useful if it still captures the commute path.</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <div class="bottom-grid">
+          <section class="panel">
+            <h2>Compliance gates</h2>
+            <div class="gate">
+              <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M5 20V9l7-5 7 5v11" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+              <div><h3>BACP/CDPH category</h3><p>Confirm coffee cart, mobile food dispenser, mobile prepared food vendor, pop-up, or host path.</p></div>
+            </div>
+            <div class="gate">
+              <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6h8M8 10h8M8 14h5M6 3h12v18H6V3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+              <div><h3>Menu approval</h3><p>Confirm brewed coffee, cold brew, dairy handling, and wrapped goods before buying equipment.</p></div>
+            </div>
+            <div class="gate">
+              <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20h14V8H5v12Z" stroke="currentColor" stroke-width="2"></path><path d="M8 8V5h8v3M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+              <div><h3>Commissary and storage</h3><p>Document where the cart is stored, cleaned, serviced, and supplied.</p></div>
+            </div>
+            <div class="gate">
+              <div class="round-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 2.8 8.5 7 10 4.2-1.5 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+              <div><h3>Location and insurance</h3><p>Secure written property/public-way permission, COI requirements, and operating limits.</p></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Financial scenarios</h2>
+            <p>Planning model only. Replace assumptions with quotes before spending.</p>
+            <table class="scenario-table">
+              <thead><tr><th>Scenario</th><th>Startup</th><th>Break-even target</th></tr></thead>
+              <tbody>
+                <tr><td>Barebones brewed pilot</td><td>$12.3k</td><td>15/day if founder-operated with 5% partner share</td></tr>
+                <tr><td>Lean professional pilot</td><td>$21.1k</td><td>44/day with paid labor and 12% partner share</td></tr>
+                <tr><td>Espresso/full cafe cart</td><td>$44.7k</td><td>Later phase after measured proof</td></tr>
+              </tbody>
+            </table>
+            <div class="metric-callout">
+              <div class="mini-stat"><strong>65+</strong><span>Customer/day Day-30 target to prove repeatable demand</span></div>
+              <div class="mini-stat"><strong>30</strong><span>Days before scale, revise, extend, or stop decision</span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>30-day pilot roadmap</h2>
+            <div class="roadmap">
+              <div class="step"><strong>Days 1-5</strong><div><h3>Align and approve</h3><p>Partner scope, ownership, location, and city questions.</p></div></div>
+              <div class="step"><strong>Days 6-10</strong><div><h3>Permits initiated</h3><p>Start BACP/CDPH path and location approval requests.</p></div></div>
+              <div class="step"><strong>Days 11-18</strong><div><h3>Build and source</h3><p>Buy only after gates; lock cart, equipment, and suppliers.</p></div></div>
+              <div class="step"><strong>Days 19-25</strong><div><h3>Soft setup</h3><p>Train, test line flow, logs, cleanup, and backup coverage.</p></div></div>
+              <div class="step"><strong>Days 26-30</strong><div><h3>Pilot launch</h3><p>Open mornings, measure daily, and prepare the decision readout.</p></div></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="footer">
+          <section class="next">
+            <h2>Source-backed next steps</h2>
+            <ol>
+              <li><strong>Validate approvals.</strong> Confirm site permission, city category, menu, commissary, and insurance.</li>
+              <li><strong>Finalize pilot terms.</strong> Decide partner role, funding, storage, hours, staffing, and revenue share.</li>
+              <li><strong>Launch measured pilot.</strong> Track daily customers, revenue, weather, misses, and operations friction.</li>
+              <li><strong>Decide with data.</strong> Scale, revise, extend, or stop before larger spend.</li>
+            </ol>
+          </section>
+
+          <section class="sources">
+            <h2>Sources and proof</h2>
+            <table class="sources-table">
+              <thead><tr><th>Proof point</th><th>Value</th><th>Source</th></tr></thead>
+              <tbody>
+                <tr><td>Edison Park Metra</td><td>6730 North Olmstead Avenue</td><td>Metra station page</td></tr>
+                <tr><td>Moretti's Edison Park</td><td>6727 N Olmsted Ave</td><td>Moretti's official site</td></tr>
+                <tr><td>Early inbound UP-NW stop</td><td>Around 5:11 AM</td><td>Metra UP-NW schedule</td></tr>
+                <tr><td>Edison Park demographics</td><td>11,558 residents; 4,681 households; $128,066 median household income</td><td>CMAP 2024 snapshot</td></tr>
+                <tr><td>Current corridor ridership</td><td>5,737,000 UP-NW annual riders in 2025, up 11% from 2024</td><td>Metra annual ridership report</td></tr>
+                <tr><td>Licensing path</td><td>Mobile food category, menu, commissary/storage, inspection, and insurance questions must be confirmed</td><td>Chicago BACP/CDPH and Municipal Code</td></tr>
+              </tbody>
+            </table>
+          </section>
         </div>
       </div>
-    </section>
 
-    <section class="section three-col">
-      <div class="panel">
-        <h2>Compliance gates</h2>
-        <div class="gate"><div class="icon">A</div><div><h3>BACP/CDPH category</h3><p>Confirm whether coffee cart, mobile food dispenser, mobile prepared food vendor, pop-up, or host path applies. <span class="label">Approval gate</span></p></div></div>
-        <div class="gate"><div class="icon">B</div><div><h3>Menu approval</h3><p>Confirm coffee, cold brew, dairy, and wrapped goods before purchase. <span class="label">Approval gate</span></p></div></div>
-        <div class="gate"><div class="icon">C</div><div><h3>Commissary and storage</h3><p>Document where the cart is stored, cleaned, and serviced. <span class="label">Approval gate</span></p></div></div>
-        <div class="gate"><div class="icon">D</div><div><h3>Insurance and location</h3><p>Confirm property/public-way permission and required coverages. <span class="label">Approval gate</span></p></div></div>
+      <div class="disclaimer">
+        <span>This proposal is for discussion only and does not constitute an offer, contract, legal opinion, or permit approval.</span>
+        <span>Final numbers, location, menu, insurance, and license path must be verified before outreach or spend.</span>
       </div>
-
-      <div class="panel">
-        <h2>Financial scenarios</h2>
-        <p>Order-of-magnitude planning model, not quotes. Replace every assumption before spending.</p>
-        <table class="scenario-table">
-          <thead><tr><th>Scenario</th><th>Startup</th><th>Break-even/day</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Barebones brewed pilot</td><td>$12.3k</td><td>15 customers if founder-operated, 5% partner share</td><td>Planning model</td></tr>
-            <tr><td>Lean professional pilot</td><td>$21.1k</td><td>44 customers with paid labor and 12% partner share</td><td>Planning model</td></tr>
-            <tr><td>Espresso/full cafe cart</td><td>$44.7k</td><td>Later only after proof</td><td>Later phase</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="panel">
-        <h2>30-day pilot roadmap</h2>
-        <div class="roadmap">
-          <div class="step"><strong>Days 1-5</strong><div><h3>Align and approve</h3><p>Confirm partner scope, ownership, and city questions.</p></div></div>
-          <div class="step"><strong>Days 6-10</strong><div><h3>Permits initiated</h3><p>Submit or schedule required BACP/CDPH steps.</p></div></div>
-          <div class="step"><strong>Days 11-18</strong><div><h3>Build and source</h3><p>Buy only after gates; finalize supplier quotes.</p></div></div>
-          <div class="step"><strong>Days 19-25</strong><div><h3>Soft setup</h3><p>Train, test line flow, confirm logs and cleanup.</p></div></div>
-          <div class="step"><strong>Days 26-30</strong><div><h3>Pilot launch</h3><p>Open for morning service, measure daily, decide next step.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section next-steps">
-      <div>
-        <h2>Next steps</h2>
-        <ol class="numbered">
-          <li><span><strong>Validate and secure approvals.</strong><br>Engage BACP/CDPH, Moretti's, and property/location authority.</span></li>
-          <li><span><strong>Finalize pilot plan.</strong><br>Define menu, hours, staffing, ownership, and success thresholds.</span></li>
-          <li><span><strong>Execute 30-day pilot.</strong><br>Launch, measure, learn, and adjust once.</span></li>
-          <li><span><strong>Decide and scale.</strong><br>Extend, revise, stop, or build a larger plan from real data.</span></li>
-        </ol>
-      </div>
-      <div>
-        <h2>Sources and proof</h2>
-        <table class="sources-table">
-          <thead><tr><th>Proof point</th><th>Value</th><th>Source</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>Edison Park Metra address</td><td>6730 North Olmstead Avenue</td><td>Metra station page</td><td>Verified</td></tr>
-            <tr><td>Moretti's address</td><td>6727 N Olmsted Ave</td><td>Moretti's official site</td><td>Verified</td></tr>
-            <tr><td>UP-NW early inbound stop</td><td>Around 5:11 AM</td><td>Metra UP-NW schedule PDF</td><td>Verified</td></tr>
-            <tr><td>Edison Park population</td><td>11,558</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
-            <tr><td>Edison Park households</td><td>4,681</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
-            <tr><td>Median household income</td><td>$128,066</td><td>CMAP 2024 snapshot</td><td>Verified</td></tr>
-            <tr><td>Current UP-NW line ridership</td><td>5,737,000 annual riders in 2025, up 11% from 2024</td><td>Metra annual ridership report</td><td>Verified</td></tr>
-            <tr><td>Old Edison Park station count</td><td>1,442 weekday passenger movements in 2018, including 688 AM-peak boardings</td><td>Metra station count report</td><td>Verified</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <div class="footer-note">
-      <span>This proposal is for discussion only and does not constitute an offer, contract, legal opinion, or permit approval.</span>
-      <span>All final claims must be rechecked before outreach or spend.</span>
-    </div>
-  </main>
+    </main>
+  </div>
 
   <script>
+    if (new URLSearchParams(location.search).get("capture") === "poster") {
+      document.body.classList.add("capture");
+    }
+
     if (!location.protocol.startsWith("http")) {
       document.querySelector('[href="edison-park-coffee-cart-brief.png"]').setAttribute("hidden", "hidden");
     }

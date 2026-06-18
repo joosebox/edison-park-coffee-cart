@@ -5,5 +5,5 @@ This folder contains the public static proposal site intended for GitHub Pages o
 Public pages/files:
 
 - `index.html`: main shareable proposal site.
-- `brief.html`: code-native one-page infographic brief.
-- `edison-park-coffee-cart-brief.png`: downloadable PNG generated from the brief page.
+- `brief.html`: code-native standalone proposal infographic.
+- `edison-park-coffee-cart-brief.png`: downloadable PNG generated from poster-only capture mode.

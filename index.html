@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edison Park Morning Coffee Cart</title>
+  <meta name="description" content="A source-backed partner proposal for a low-capital Edison Park Metra morning coffee cart pilot.">
+  <meta property="og:title" content="Edison Park Morning Coffee Cart">
+  <meta property="og:description" content="A low-capital, compliance-first pilot proposal for Edison Park Metra mornings.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --paper-2: #f2f4ef;
+      --ink: #17211c;
+      --muted: #5c6860;
+      --line: #d8ded5;
+      --green: #1f4d3d;
+      --green-2: #dfece5;
+      --blue: #23546a;
+      --blue-2: #dfeaf0;
+      --copper: #a65e2d;
+      --copper-2: #f0e1d4;
+      --red: #963c31;
+      --white: #ffffff;
+      --shadow: 0 18px 42px rgba(23, 33, 28, .08);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(216, 222, 213, .9);
+      background: rgba(251, 250, 246, .96);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .ghost-button,
+    .primary-button {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      padding: 9px 12px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(31, 77, 61, .08);
+    }
+
+    .primary-button {
+      color: var(--white);
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 8px 18px rgba(31, 77, 61, .18);
+    }
+
+    .primary-button:hover {
+      background: #173b2f;
+    }
+
+    .ghost-button {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .75);
+      border-color: var(--line);
+    }
+
+    .ghost-button:hover {
+      background: var(--white);
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .band {
+      padding: 84px 0;
+    }
+
+    .band.alt {
+      background: var(--paper-2);
+    }
+
+    .inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .hero {
+      padding: 78px 0 34px;
+      background:
+        linear-gradient(90deg, rgba(223, 236, 229, .72), rgba(251, 250, 246, 0) 46%),
+        var(--paper);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 44px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      max-width: 760px;
+      font-size: 76px;
+      line-height: .96;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      max-width: 850px;
+      font-size: 42px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-bottom: 28px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 21px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .section-lead {
+      max-width: 810px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-actions,
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .map-title {
+      position: absolute;
+      top: 20px;
+      left: 22px;
+      right: 22px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .map-title span:last-child {
+      color: var(--copper);
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      display: block;
+    }
+
+    .proof-strip {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .proof {
+      min-width: 0;
+      min-height: 128px;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .proof strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 27px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .proof span {
+      color: var(--muted);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .status-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 32px;
+    }
+
+    .statement {
+      padding: 22px;
+      border-left: 6px solid var(--green);
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .statement.warning {
+      border-left-color: var(--copper);
+    }
+
+    .statement p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(23, 33, 28, .05);
+    }
+
+    .card p {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      padding: 5px 8px;
+      background: var(--green-2);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .tag.blue {
+      background: var(--blue-2);
+      color: var(--blue);
+    }
+
+    .tag.copper {
+      background: var(--copper-2);
+      color: var(--copper);
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .comparison .card:first-child {
+      border-top: 6px solid var(--green);
+    }
+
+    .comparison .card:last-child {
+      border-top: 6px solid var(--red);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .check-list li::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .tabs {
+      margin-top: 28px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      padding: 9px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-button[aria-selected="true"] {
+      color: var(--white);
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .option-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .option-card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 16px;
+      min-height: 188px;
+    }
+
+    .option-card strong {
+      display: block;
+      margin: 8px 0;
+      font-size: 18px;
+    }
+
+    .option-card p {
+      color: var(--muted);
+      margin-bottom: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .matrix {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .matrix th,
+    .matrix td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .matrix th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      background: #f7f8f4;
+    }
+
+    .matrix tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .input-panel,
+    .output-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(23, 33, 28, .05);
+    }
+
+    .inputs {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 12px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 9px;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      min-height: 122px;
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      padding: 16px;
+      border-top: 5px solid var(--green);
+    }
+
+    .metric:nth-child(2) {
+      border-top-color: var(--blue);
+    }
+
+    .metric:nth-child(3) {
+      border-top-color: var(--copper);
+    }
+
+    .metric:nth-child(4) {
+      border-top-color: var(--ink);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 9px;
+      font-size: 31px;
+      line-height: 1;
+    }
+
+    .good {
+      color: var(--green);
+    }
+
+    .bad {
+      color: var(--red);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .step {
+      min-height: 220px;
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 20px;
+      border-left: 6px solid var(--blue);
+      box-shadow: 0 12px 28px rgba(23, 33, 28, .05);
+    }
+
+    .step:nth-child(2) {
+      border-left-color: var(--green);
+    }
+
+    .step:nth-child(3) {
+      border-left-color: var(--copper);
+    }
+
+    .step:nth-child(4) {
+      border-left-color: var(--ink);
+    }
+
+    .step .number {
+      display: block;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .source {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      padding: 16px;
+    }
+
+    .source strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .source span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .share-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--green);
+      color: var(--white);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .share-panel p {
+      color: rgba(255, 255, 255, .82);
+      margin-bottom: 0;
+    }
+
+    .share-panel .ghost-button {
+      background: rgba(255, 255, 255, .12);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    footer {
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: 14px;
+      background: var(--paper-2);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .readout,
+      .comparison,
+      .model-grid,
+      .share-panel {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 50px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .proof-strip,
+      .cards,
+      .option-grid,
+      .metrics,
+      .timeline,
+      .source-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .nav-links a:nth-child(n+5) {
+        display: none;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .lead {
+        font-size: 18px;
+      }
+
+      .band {
+        padding: 58px 0;
+      }
+
+      .proof-strip,
+      .cards,
+      .option-grid,
+      .metrics,
+      .timeline,
+      .source-grid {
+        grid-template-columns: 1fr;
+      }
+
+      label {
+        grid-template-columns: 1fr;
+      }
+
+      .matrix {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      .hero-visual,
+      .map-svg {
+        min-height: 430px;
+      }
+    }
+
+    @media print {
+      .site-nav,
+      .action-row,
+      .hero-actions {
+        display: none;
+      }
+
+      body {
+        background: var(--white);
+      }
+
+      .band,
+      .hero {
+        padding: 36px 0;
+      }
+
+      .card,
+      .proof,
+      .statement,
+      .input-panel,
+      .output-panel,
+      .step,
+      .hero-visual,
+      .share-panel {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Edison Park Morning Coffee Cart home">
+        <span class="brand-mark">C</span>
+        <span>Edison Park Coffee Cart</span>
+      </a>
+      <div class="nav-links">
+        <a href="#case">Case</a>
+        <a href="#options">Options</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#compliance">Gates</a>
+        <a href="#pilot">Pilot</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="inner hero-grid">
+        <div>
+          <h1 id="hero-title">Edison Park Morning Coffee Cart</h1>
+          <p class="lead">A low-capital, compliance-first pilot for fast commuter coffee near Edison Park Metra, pitched first to Moretti's and designed to prove demand before anyone commits to a storefront.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#pilot">View the pilot</a>
+            <a class="ghost-button" href="#options">See every option</a>
+            <button class="ghost-button" type="button" id="copyLink">Copy link</button>
+          </div>
+          <div class="proof-strip" aria-label="Top proof points">
+            <div class="proof"><strong>5:11 AM</strong><span>Current UP-NW source shows early inbound Edison Park stops start around this time.</span></div>
+            <div class="proof"><strong>6727</strong><span>Moretti's Edison Park official address on N Olmsted Ave.</span></div>
+            <div class="proof"><strong>$128K</strong><span>CMAP median household income for Edison Park.</span></div>
+            <div class="proof"><strong>752</strong><span>Official Metra 2018 weekday boardings, old but useful historical signal.</span></div>
+          </div>
+        </div>
+        <figure class="hero-visual" aria-label="Schematic location map connecting Moretti's, Edison Park Metra, and a morning coffee cart">
+          <div class="map-title"><span>Station-edge pilot map</span><span>Not a survey</span></div>
+          <svg class="map-svg" viewBox="0 0 720 620" role="img" aria-labelledby="map-title map-desc">
+            <title id="map-title">Edison Park coffee cart opportunity map</title>
+            <desc id="map-desc">A schematic map showing the station, Moretti's, a proposed cart zone, train line, and morning commuter path.</desc>
+            <rect width="720" height="620" fill="#ffffff"></rect>
+            <path d="M-20 500 C140 428 238 458 364 362 C500 258 546 286 756 166" fill="none" stroke="#dfeaf0" stroke-width="74" stroke-linecap="round"></path>
+            <path d="M-20 500 C140 428 238 458 364 362 C500 258 546 286 756 166" fill="none" stroke="#23546a" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 16"></path>
+            <path d="M86 90 L640 530" fill="none" stroke="#f0e1d4" stroke-width="86" stroke-linecap="round"></path>
+            <path d="M86 90 L640 530" fill="none" stroke="#a65e2d" stroke-width="4" stroke-linecap="round"></path>
+            <path d="M120 420 L586 138" fill="none" stroke="#dfece5" stroke-width="62" stroke-linecap="round"></path>
+            <path d="M120 420 L586 138" fill="none" stroke="#1f4d3d" stroke-width="5" stroke-linecap="round"></path>
+            <g transform="translate(118 382)">
+              <rect x="0" y="0" width="210" height="82" rx="8" fill="#17211c"></rect>
+              <text x="18" y="30" fill="#ffffff" font-size="18" font-weight="800">Edison Park Metra</text>
+              <text x="18" y="56" fill="#cbd8d0" font-size="14">6730 North Olmstead</text>
+            </g>
+            <g transform="translate(378 122)">
+              <rect x="0" y="0" width="208" height="86" rx="8" fill="#1f4d3d"></rect>
+              <text x="18" y="30" fill="#ffffff" font-size="18" font-weight="800">Moretti's</text>
+              <text x="18" y="56" fill="#dcece4" font-size="14">6727 N Olmsted Ave</text>
+            </g>
+            <g transform="translate(322 274)">
+              <circle cx="66" cy="56" r="56" fill="#a65e2d"></circle>
+              <rect x="32" y="43" width="68" height="36" rx="6" fill="#ffffff"></rect>
+              <path d="M44 43 C44 25 88 25 88 43" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"></path>
+              <circle cx="47" cy="86" r="8" fill="#17211c"></circle>
+              <circle cx="88" cy="86" r="8" fill="#17211c"></circle>
+              <text x="0" y="144" fill="#17211c" font-size="17" font-weight="900">Proposed cart zone</text>
+              <text x="0" y="168" fill="#5c6860" font-size="14">Exact location requires permission.</text>
+            </g>
+            <g transform="translate(48 92)">
+              <rect width="188" height="94" rx="8" fill="#fbfaf6" stroke="#d8ded5"></rect>
+              <text x="16" y="28" fill="#5c6860" font-size="12" font-weight="800">PILOT RULE</text>
+              <text x="16" y="56" fill="#17211c" font-size="18" font-weight="900">Validate first</text>
+              <text x="16" y="78" fill="#5c6860" font-size="13">Buy/build only after gates.</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" id="case" aria-labelledby="case-title">
+      <div class="inner">
+        <span class="status-dot">Recommended default</span>
+        <h2 id="case-title">Pitch a controlled test, not a dream first.</h2>
+        <p class="section-lead">The strongest version is a 30-60 day morning cart pilot: simple brewed coffee, wrapped licensed bakery goods, partner-approved location or storage, city confirmation before spend, and explicit stop/go numbers.</p>
+        <div class="readout">
+          <article class="statement">
+            <h3>Why a cart fits</h3>
+            <p>The transcript starts from a capital constraint: Arty is not positioned to open a full coffee shop right now. A cart lets the team test a narrow morning convenience window before taking on storefront risk.</p>
+          </article>
+          <article class="statement warning">
+            <h3>What must not happen</h3>
+            <p>Do not buy a cart, promise a public-way location, or start selling until BACP/CDPH, storage/commissary, insurance, and property permission gates are real.</p>
+          </article>
+        </div>
+        <div class="comparison">
+          <article class="card">
+            <span class="tag">Pilot path</span>
+            <h3>Cart first</h3>
+            <ul class="check-list">
+              <li>Lower capital and faster learning.</li>
+              <li>Founder-operated mornings before paid labor.</li>
+              <li>Partner can help with location, storage, or credibility.</li>
+              <li>Demand, reliability, and margins get measured.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag copper">Defer</span>
+            <h3>Full shop later</h3>
+            <ul class="check-list">
+              <li>Lease and buildout before proof.</li>
+              <li>Higher fixed cost and staffing burden.</li>
+              <li>Harder to reverse if commuter demand is weak.</li>
+              <li>Better only after the cart earns the right to scale.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="proof" aria-labelledby="proof-title">
+      <div class="inner">
+        <span class="status-dot">Source-backed facts</span>
+        <h2 id="proof-title">The case depends on the early morning station window.</h2>
+        <p class="section-lead">The pitch should not claim "no coffee exists in Edison Park." The defensible claim is narrower: a fast, station-adjacent offer may serve commuters before conventional food operators are useful to inbound riders.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="tag blue">Verified</span>
+            <h3>Station and partner proximity</h3>
+            <p>Edison Park Metra is listed at 6730 North Olmstead Avenue. Moretti's Edison Park is listed at 6727 N Olmsted Ave.</p>
+          </article>
+          <article class="card">
+            <span class="tag blue">Verified</span>
+            <h3>Morning train rhythm</h3>
+            <p>The current UP-NW schedule source shows early inbound Edison Park stops around 5:11, 5:41, 6:11, 6:42, 7:17, 7:42, 8:17, and 8:41 AM.</p>
+          </article>
+          <article class="card">
+            <span class="tag blue">Verified</span>
+            <h3>Neighborhood profile</h3>
+            <p>CMAP reports 11,558 residents, 4,681 households, and $128,066 median household income in Edison Park.</p>
+          </article>
+          <article class="card">
+            <span class="tag copper">Use carefully</span>
+            <h3>Ridership history</h3>
+            <p>Metra's official 2018 count showed 752 weekday Edison Park boardings. It is official but old, so use it as a historical signal, not a final demand forecast.</p>
+          </article>
+          <article class="card">
+            <span class="tag copper">Needs check</span>
+            <h3>Current substitutes</h3>
+            <p>EP Fresh Market, Cafe Touche, Dunkin, and Park Ridge cafes matter. The better pitch is speed and station-edge convenience, not zero competition.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Transcript</span>
+            <h3>Warm intro path</h3>
+            <p>The transcript says Holly may know the Moretti's manager. That makes Moretti's the right first conversation, not the only possible partner.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="options" aria-labelledby="options-title">
+      <div class="inner">
+        <span class="status-dot">Unknown unknowns surfaced</span>
+        <h2 id="options-title">Every serious option stays visible until evidence rules it out.</h2>
+        <p class="section-lead">The default is Moretti's-first, but the execution plan preserves alternatives across strategy, partners, funding, location, compliance, menu, staffing, storage, economics, marketing, scale, and shutdown paths.</p>
+        <div class="tabs" role="tablist" aria-label="Options categories">
+          <button class="tab-button" type="button" role="tab" aria-selected="true" data-tab="strategy">Strategy</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="partners">Partners</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="funding">Funding</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="location">Location</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="menu">Menu</button>
+          <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="operations">Operations</button>
+        </div>
+        <div class="option-grid" id="optionGrid" aria-live="polite"></div>
+        <table class="matrix" aria-label="High-level option map">
+          <thead>
+            <tr><th>Category</th><th>Default</th><th>Strong backups</th><th>Higher-risk or later</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Strategy</td><td>30-60 day commuter cart pilot</td><td>Event proof, partner-hosted stand, family-funded micro-pilot</td><td>Full shop, espresso-heavy build, truck/trailer</td></tr>
+            <tr><td>Partner</td><td>Moretti's feedback/storage/location</td><td>Chamber, Cafe Touche, EP Fresh, restaurant row</td><td>Metra concession path, public-way-only plan</td></tr>
+            <tr><td>Funding</td><td>Host/storage help plus lean self/family funding</td><td>Moretti's seed, family loan/equity, supplier sponsor</td><td>Bank debt, credit-card debt, full investor raise</td></tr>
+            <tr><td>Compliance</td><td>BACP/CDPH-confirmed mobile coffee/cart route</td><td>Pop-up, host, or special-event route</td><td>Unverified public-way cart, cooking-heavy model</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band alt" id="numbers" aria-labelledby="numbers-title">
+      <div class="inner">
+        <span class="status-dot">Interactive model</span>
+        <h2 id="numbers-title">Founder-operated learning is cheap. Paid labor needs volume.</h2>
+        <p class="section-lead">Change the assumptions to see the break-even effect. Inputs are planning assumptions until replaced with supplier, license, insurance, storage, and partner quotes.</p>
+        <div class="model-grid">
+          <div class="input-panel">
+            <h3>Model inputs</h3>
+            <div class="inputs">
+              <label>Coffee customers/day <input id="cupsDay" type="number" min="0" step="1" value="65"></label>
+              <label>Operating days/month <input id="days" type="number" min="1" step="1" value="22"></label>
+              <label>Revenue/customer ($) <input id="revCustomerInput" type="number" min="0" step="0.25" value="5.00"></label>
+              <label>COGS/customer ($) <input id="cogsInput" type="number" min="0" step="0.05" value="1.42"></label>
+              <label>Card fee/customer ($) <input id="cardFeeInput" type="number" min="0" step="0.01" value="0.24"></label>
+              <label>Monthly fixed cost ($) <input id="fixedCost" type="number" min="0" step="25" value="1100"></label>
+              <label>Monthly labor cost ($) <input id="laborCost" type="number" min="0" step="25" value="1540"></label>
+              <label>Partner share <input id="partnerShare" type="number" min="0" max="1" step="0.01" value="0.12"></label>
+            </div>
+          </div>
+          <div class="output-panel">
+            <div class="metrics">
+              <div class="metric"><span>Revenue</span><strong id="monthlyRevenue">$0</strong></div>
+              <div class="metric"><span>Net cash</span><strong id="monthlyNet">$0</strong></div>
+              <div class="metric"><span>Break-even/day</span><strong id="breakEven">0</strong></div>
+              <div class="metric"><span>Contribution</span><strong id="contribution">$0</strong></div>
+            </div>
+            <table class="matrix" aria-label="Scenario snapshot">
+              <thead><tr><th>Scenario</th><th>Cups/day</th><th>Partner share</th><th>Labor</th><th>Monthly net</th></tr></thead>
+              <tbody>
+                <tr><td>Founder-operated, storage/location partner</td><td>65</td><td>5%</td><td>$0 cash</td><td>$3,372</td></tr>
+                <tr><td>Paid labor, seed/host share</td><td>65</td><td>12%</td><td>$1,540</td><td>$1,281</td></tr>
+                <tr><td>Self-funded paid labor, no partner share</td><td>65</td><td>0%</td><td>$1,540</td><td>$1,839</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="compliance" aria-labelledby="compliance-title">
+      <div class="inner">
+        <span class="status-dot">Do-not-spend gates</span>
+        <h2 id="compliance-title">The legal path decides the cart design, not the other way around.</h2>
+        <p class="section-lead">Chicago allows mobile food businesses, but category, commissary, storage, menu, inspection, insurance, fire review, and exact location permissions must be confirmed before purchase or fabrication.</p>
+        <div class="cards">
+          <article class="card"><span class="tag copper">Gate 1</span><h3>License category</h3><p>Ask BACP/CDPH whether the path is coffee cart, mobile prepared food vendor, mobile food dispenser, pop-up, host model, or another official category.</p></article>
+          <article class="card"><span class="tag copper">Gate 2</span><h3>Menu approval</h3><p>Confirm brewed coffee, iced/cold brew, dairy, and wrapped bakery goods before designing equipment or buying inventory.</p></article>
+          <article class="card"><span class="tag copper">Gate 3</span><h3>Storage and commissary</h3><p>Disclose where the cart is stored, cleaned, serviced, and supplied. Partner storage only helps if the city approves it.</p></article>
+          <article class="card"><span class="tag copper">Gate 4</span><h3>Exact location</h3><p>Confirm whether the cart can operate on partner-controlled property, public way, station property, or an event-specific site.</p></article>
+          <article class="card"><span class="tag copper">Gate 5</span><h3>Insurance and fire</h3><p>Verify general liability, product liability, additional insureds, and whether fire review applies. Avoid propane/gas at launch if possible.</p></article>
+          <article class="card"><span class="tag copper">Gate 6</span><h3>Economics</h3><p>Replace assumptions with quotes and make sure break-even stays below a believable customer count under the actual partner deal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="pilot" aria-labelledby="pilot-title">
+      <div class="inner">
+        <span class="status-dot">30-day pilot</span>
+        <h2 id="pilot-title">A short pilot creates the proof needed for a bigger decision.</h2>
+        <p class="section-lead">The launch should measure demand, setup reliability, partner fit, compliance load, product quality, and contribution margin before considering paid labor, espresso, a second cart, or a shop.</p>
+        <div class="timeline">
+          <article class="step"><span class="number">Week 0</span><h3>Validate</h3><p>Holly intro, Moretti's feedback, BACP/CDPH questions, supplier quotes, insurance check, and site walk.</p></article>
+          <article class="step"><span class="number">Week 1</span><h3>Open cleanly</h3><p>Founder-operated mornings, setup before core train waves, short line, simple menu, daily logs.</p></article>
+          <article class="step"><span class="number">Weeks 2-3</span><h3>Tune</h3><p>Adjust price, batch size, signage, product mix, and placement once. Track repeat customers and weather.</p></article>
+          <article class="step"><span class="number">Day 30</span><h3>Decide</h3><p>Go at 65+ customers/day and positive cash. Revise at 40-64 with a fix. Stop below 40 or if compliance/partner risk stays high.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="outreach" aria-labelledby="outreach-title">
+      <div class="inner">
+        <span class="status-dot">First conversation</span>
+        <h2 id="outreach-title">Ask Moretti's for a read before asking for money.</h2>
+        <p class="section-lead">The first ask should be 20-30 minutes to pressure-test whether Moretti's would ever consider feedback, storage, location, seed funding, co-branding, labor support, or none of the above.</p>
+        <div class="readout">
+          <article class="statement">
+            <h3>Warm intro script</h3>
+            <p>Arty is exploring a small, city-compliant morning coffee cart near Edison Park Metra. We are not asking Moretti's to commit yet; we want a no-pressure read on whether the idea is worth exploring and what would make it a no.</p>
+          </article>
+          <article class="statement warning">
+            <h3>Best first meeting outcome</h3>
+            <p>A clear answer on whether to pursue city consultation and a site/storage conversation, pivot to another local partner, or stop before spending.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band alt" id="sources" aria-labelledby="sources-title">
+      <div class="inner">
+        <span class="status-dot">Source ledger</span>
+        <h2 id="sources-title">Claims are separated by evidence type.</h2>
+        <p class="section-lead">Transcript evidence is used for intent. Official/current sources are used for law, transit, demographics, and location facts. Planning numbers remain assumptions or calculations until replaced with quotes.</p>
+        <div class="source-grid">
+          <div class="source"><strong>Moretti's Edison Park</strong><span><a href="https://www.morettisrestaurants.com/edison-park">Official location page</a></span></div>
+          <div class="source"><strong>Metra Edison Park station</strong><span><a href="https://metra.com/train-lines/stations/edison-park">Station page</a></span></div>
+          <div class="source"><strong>UP-NW schedule</strong><span><a href="https://schedules.metrarail.com/pdf/UP-NW.pdf">Current printable schedule PDF</a></span></div>
+          <div class="source"><strong>Metra station counts</strong><span><a href="https://metrarail.com/sites/default/files/assets/planning/ridership/2018_summary_results_report_final.pdf">2018 official ridership report</a></span></div>
+          <div class="source"><strong>CMAP Edison Park snapshot</strong><span><a href="https://www.cmap.illinois.gov/documents/10180/126764/Edison%2BPark.pdf">Community data PDF</a></span></div>
+          <div class="source"><strong>Chicago mobile food licensing</strong><span><a href="https://www.chicago.gov/city/en/sites/chicago-business-licensing/home/mobilefood.html">City mobile food page</a></span></div>
+          <div class="source"><strong>Chicago Code 4-8-036</strong><span><a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2610833">Mobile food vendor application requirements</a></span></div>
+          <div class="source"><strong>Chicago Code 4-5-010</strong><span><a href="https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2609232">License fee schedule</a></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <div class="share-panel">
+          <div>
+            <h2>Share the proposal, then validate the gates.</h2>
+            <p>This public page does not include the private transcript or internal working files. It is meant for partner conversations, not final legal/compliance signoff.</p>
+          </div>
+          <div class="action-row">
+            <button class="ghost-button" type="button" id="printPage">Print</button>
+            <a class="ghost-button" href="#top">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner">
+      Edison Park Morning Coffee Cart proposal. Claims marked by evidence type in the underlying source ledger. Compliance findings are provisional until confirmed with Chicago BACP/CDPH and the relevant property or public-way authority.
+    </div>
+  </footer>
+
+  <script>
+    const options = {
+      strategy: [
+        ["Default", "Low-capital commuter cart pilot", "Morning-only cart near Edison Park Metra, simple menu, 30-60 day test."],
+        ["Investigate", "Event-only proof", "Use chamber events, festivals, markets, or private events to sample demand."],
+        ["Only if verified", "Station concession path", "Seek formal Metra or station-area permission if the local partner path opens it."],
+        ["Not now", "Full storefront", "Long-term dream only after demand, margins, staffing, and repeat behavior are proven."]
+      ],
+      partners: [
+        ["Default", "Moretti's Edison Park", "Feedback, storage, location, funding, co-brand, labor, or no involvement."],
+        ["Default", "Holly intro", "Warm path to the Moretti's manager from the transcript."],
+        ["Investigate", "Edison Park Chamber", "Station-area context, local introductions, events, and property questions."],
+        ["Investigate", "EP Fresh Market", "Potential competitor, supplier, or proof that coffee/bakery demand exists."],
+        ["Investigate", "Cafe Touche and restaurant row", "Backup host, storage, or cross-promotion options."]
+      ],
+      funding: [
+        ["Default", "Storage/location help plus lean funding", "Most practical first structure if Moretti's will host but not fund."],
+        ["Investigate", "Moretti's seed funding", "$5k-$15k advance, revenue share, repayment cap, or sponsorship."],
+        ["Transcript", "Family or dad investor", "Loan or ownership structure if partner solves location but not capital."],
+        ["Investigate", "Supplier sponsorship", "Roaster or bakery support for branding, discounts, or equipment."],
+        ["Not recommended", "Credit-card debt", "Fast cash with poor downside profile for an unproven cart."]
+      ],
+      location: [
+        ["Default", "Moretti's controlled area", "Best first path if property boundary, partner permission, and city rules work."],
+        ["Investigate", "Station or chamber area", "Highest commuter visibility, but permission path is not assumed."],
+        ["Only if verified", "Public sidewalk", "Potentially strong demand, but public-way and clearance rules can block it."],
+        ["Investigate", "Nearby restaurant frontage", "Backup route if station-front placement is unavailable."],
+        ["Later", "Park Ridge or non-Edison Park sites", "Only after Edison Park paths are exhausted or a better partner appears."]
+      ],
+      menu: [
+        ["Default", "Hot brewed coffee", "Fast, simple, commuter-fit product if brewing/dispensing path is confirmed."],
+        ["Default if approved", "Wrapped bakery goods", "Transcript fit and ticket lift with licensed supplier only."],
+        ["Investigate", "Cold brew or iced coffee", "Strong warm-weather option if holding/refrigeration rules are clean."],
+        ["Later", "Espresso drinks", "Higher ticket but more equipment, training, power, water, and queue risk."],
+        ["Not now", "Made-to-order breakfast", "Cooking/test-kitchen burden was explicitly avoided in the transcript."]
+      ],
+      operations: [
+        ["Default", "Founder-operated first 30 days", "Best learning and lowest cash cost before paid staffing."],
+        ["Investigate", "Trained backup worker", "Prevents missed days, which quickly damage commuter trust."],
+        ["Investigate", "Moretti's labor support", "Useful if partner wants control, but it adds burden for them."],
+        ["Default to investigate", "Moretti's storage/service", "Best transcript fit if approved by city and partner."],
+        ["Investigate", "Licensed shared kitchen", "Clean compliance posture if partner storage cannot qualify."]
+      ]
+    };
+
+    const optionGrid = document.getElementById("optionGrid");
+    const tabButtons = [...document.querySelectorAll(".tab-button")];
+
+    function renderOptions(tab) {
+      optionGrid.innerHTML = options[tab].map(([status, title, text]) => `
+        <article class="option-card">
+          <span class="tag ${status.toLowerCase().includes("verify") || status.toLowerCase().includes("not") ? "copper" : status.toLowerCase().includes("investigate") ? "blue" : ""}">${status}</span>
+          <strong>${title}</strong>
+          <p>${text}</p>
+        </article>
+      `).join("");
+    }
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.setAttribute("aria-selected", "false"));
+        button.setAttribute("aria-selected", "true");
+        renderOptions(button.dataset.tab);
+      });
+    });
+
+    const inputs = ["cupsDay", "days", "revCustomerInput", "cogsInput", "cardFeeInput", "fixedCost", "laborCost", "partnerShare"].reduce((acc, id) => {
+      acc[id] = document.getElementById(id);
+      return acc;
+    }, {});
+
+    const money = (value) => value.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    const money2 = (value) => value.toLocaleString(undefined, { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const num = (id) => Number(inputs[id].value || 0);
+
+    function calculate() {
+      const cupsDay = num("cupsDay");
+      const days = Math.max(1, num("days"));
+      const revenuePerCustomer = num("revCustomerInput");
+      const cogs = num("cogsInput");
+      const cardFee = num("cardFeeInput");
+      const fixedCost = num("fixedCost");
+      const laborCost = num("laborCost");
+      const partnerShare = num("partnerShare");
+      const customers = cupsDay * days;
+      const monthlyRevenue = customers * revenuePerCustomer;
+      const contributionBeforePartner = revenuePerCustomer - cogs - cardFee;
+      const contributionAfterPartner = contributionBeforePartner - partnerShare * revenuePerCustomer;
+      const monthlyNet = customers * contributionAfterPartner - fixedCost - laborCost;
+      const breakEven = contributionAfterPartner > 0 ? (fixedCost + laborCost) / (days * contributionAfterPartner) : Infinity;
+
+      document.getElementById("monthlyRevenue").textContent = money(monthlyRevenue);
+      const netEl = document.getElementById("monthlyNet");
+      netEl.textContent = money(monthlyNet);
+      netEl.className = monthlyNet >= 0 ? "good" : "bad";
+      document.getElementById("breakEven").textContent = Number.isFinite(breakEven) ? breakEven.toFixed(1) : "No";
+      document.getElementById("contribution").textContent = money2(contributionBeforePartner);
+    }
+
+    Object.values(inputs).forEach((input) => input.addEventListener("input", calculate));
+
+    document.getElementById("copyLink").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        document.getElementById("copyLink").textContent = "Copied";
+        setTimeout(() => document.getElementById("copyLink").textContent = "Copy link", 1400);
+      } catch {
+        window.prompt("Copy this link", window.location.href);
+      }
+    });
+
+    document.getElementById("printPage").addEventListener("click", () => window.print());
+
+    renderOptions("strategy");
+    calculate();
+  </script>
+</body>
+</html>

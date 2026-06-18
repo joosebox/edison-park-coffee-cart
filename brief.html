@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edison Park Coffee Cart Brief</title>
-  <meta name="description" content="A source-backed one-page infographic brief for the Edison Park morning coffee cart pilot.">
+  <meta name="description" content="A partner-ready one-page infographic brief for the Edison Park morning coffee cart pilot.">
   <style>
     :root {
       --paper: #fbfaf6;
@@ -294,6 +294,118 @@
       background: var(--white);
     }
 
+    .map-panel {
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .96)),
+        var(--white);
+      box-shadow: 0 12px 28px rgba(23, 33, 28, .05);
+    }
+
+    .map-shell {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .legend-row {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      background: var(--white);
+    }
+
+    .dot.recommended {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .dot.potential {
+      color: var(--blue);
+    }
+
+    .dot.lower {
+      color: var(--copper);
+    }
+
+    .dot.blocked {
+      color: #8b918b;
+      background: #8b918b;
+    }
+
+    .map-note {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .site-map {
+      width: 100%;
+      min-height: 290px;
+      display: block;
+      border: 1px solid var(--line);
+      background: #f8f6ef;
+    }
+
+    .location-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+    }
+
+    .location-table th,
+    .location-table td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .location-table th {
+      background: var(--green);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-size: 12px;
+    }
+
+    .location-table td:first-child {
+      width: 36px;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .status {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: var(--copper);
+      white-space: nowrap;
+    }
+
     .option-map {
       width: 100%;
       border-collapse: collapse;
@@ -470,6 +582,10 @@
         grid-column: 1 / -1;
       }
 
+      .map-shell {
+        grid-template-columns: 1fr;
+      }
+
       h1 {
         font-size: 46px;
       }
@@ -573,55 +689,106 @@
       <div class="proof-item"><strong>4,681</strong><span>Edison Park households</span><em>Verified</em></div>
       <div class="proof-item"><strong>$128,066</strong><span>Median household income</span><em>Verified</em></div>
       <div class="proof-item"><strong>5.7M</strong><span>UP-NW annual riders, 2025 line-level</span><em>Verified</em></div>
-      <div class="proof-item"><strong>1,442</strong><span>Old Edison Park weekday movements, 2018</span><em>Verified</em></div>
+      <div class="proof-item"><strong>1,442</strong><span>2018 Edison Park weekday movements</span><em>Verified</em></div>
     </section>
 
-    <div class="claim-note">Claim labels: Transcript = from provided transcript. Verified = official or source-backed. Calculated = derived from stated model assumptions. Assumption = informed planning assumption. Needs Confirmation = requires approval or direct verification.</div>
+    <div class="claim-note">Prepared for partner discussion. Figures are sourced below; operating details remain provisional until confirmed with the city, partner, suppliers, and insurer.</div>
 
     <section class="section two-col">
       <div>
         <h2>Why a cart, not a shop?</h2>
         <div class="reason-list">
-          <div class="reason"><div class="icon">1</div><div><h3>Speed to value</h3><p>Lower capital and faster launch to test the morning commuter window. <span class="label">Assumption</span></p></div></div>
-          <div class="reason"><div class="icon">2</div><div><h3>Lower overhead</h3><p>No storefront lease before demand is proven. <span class="label">Transcript</span></p></div></div>
-          <div class="reason"><div class="icon">3</div><div><h3>Right where demand is</h3><p>Positioned for station-edge convenience if location permission is secured. <span class="label">Needs Confirmation</span></p></div></div>
-          <div class="reason"><div class="icon">4</div><div><h3>Flexible and scalable</h3><p>Pilot, learn, adjust, extend, or shut down before scaling. <span class="label">Assumption</span></p></div></div>
-          <div class="reason"><div class="icon">5</div><div><h3>Complementary to Moretti's</h3><p>Targets off-peak morning visibility and neighborhood goodwill. <span class="label">Assumption</span></p></div></div>
+          <div class="reason"><div class="icon">1</div><div><h3>Speed to value</h3><p>Lower capital and faster launch to test the morning commuter window. <span class="label">Planning rationale</span></p></div></div>
+          <div class="reason"><div class="icon">2</div><div><h3>Lower overhead</h3><p>No storefront lease before demand is proven. <span class="label">Core rationale</span></p></div></div>
+          <div class="reason"><div class="icon">3</div><div><h3>Right where demand is</h3><p>Positioned for station-edge convenience if location permission is secured. <span class="label">Approval gate</span></p></div></div>
+          <div class="reason"><div class="icon">4</div><div><h3>Flexible and scalable</h3><p>Pilot, learn, adjust, extend, or shut down before scaling. <span class="label">Planning rationale</span></p></div></div>
+          <div class="reason"><div class="icon">5</div><div><h3>Complementary to Moretti's</h3><p>Targets off-peak morning visibility and neighborhood goodwill. <span class="label">Partner upside</span></p></div></div>
         </div>
       </div>
       <div>
-        <h2>Exhaustive option map</h2>
-        <table class="option-map">
-          <thead><tr><th>Category</th><th>Default</th><th>Strong backups</th><th>Higher-risk or later</th></tr></thead>
-          <tbody>
-            <tr><td>Partner</td><td>Moretti's feedback, storage, or location conversation</td><td>Chamber, Cafe Touche, EP Fresh, restaurant row</td><td>Metra concession path, public-way-only plan</td></tr>
-            <tr><td>Funding</td><td>Host/storage help plus lean self or family funding</td><td>Moretti's seed, family loan/equity, supplier sponsor</td><td>Bank debt, credit-card debt, full investor raise</td></tr>
-            <tr><td>Location</td><td>Partner-controlled station-adjacent spot if legal</td><td>Chamber/station conversation, restaurant frontage, events</td><td>Sidewalk-only plan without written approval</td></tr>
-            <tr><td>Menu</td><td>Hot brewed coffee and wrapped licensed bakery goods</td><td>Cold brew, tea, simple shelf-stable add-ons</td><td>Espresso, open pastry display, made-to-order breakfast</td></tr>
-            <tr><td>Compliance</td><td>BACP/CDPH-confirmed mobile coffee/cart path</td><td>Pop-up, host, or special-event route</td><td>Unverified public-way cart or cooking-heavy model</td></tr>
-          </tbody>
-        </table>
+        <h2>Station-area pilot map</h2>
+        <div class="map-panel">
+          <div class="map-shell">
+            <div class="legend">
+              <div class="legend-row"><span class="dot recommended"></span><span>Recommended first path</span></div>
+              <div class="legend-row"><span class="dot potential"></span><span>Potential if approved</span></div>
+              <div class="legend-row"><span class="dot lower"></span><span>Lower viability</span></div>
+              <div class="legend-row"><span class="dot blocked"></span><span>Do not assume</span></div>
+              <div class="map-note">Illustrative, not a survey. Final placement requires written partner/property and city approval.</div>
+            </div>
+            <svg class="site-map" viewBox="0 0 660 330" role="img" aria-labelledby="site-map-title site-map-desc">
+              <title id="site-map-title">Illustrative Edison Park station-area pilot map</title>
+              <desc id="site-map-desc">A schematic map showing possible coffee cart placement options near Edison Park Metra and North Olmstead Avenue.</desc>
+              <rect width="660" height="330" fill="#f8f6ef"></rect>
+              <path d="M28 46 H632 M28 92 H632 M28 138 H632 M28 184 H632 M28 230 H632 M28 276 H632" stroke="#deded4" stroke-width="1"></path>
+              <path d="M82 18 V312 M142 18 V312 M202 18 V312 M262 18 V312 M322 18 V312 M382 18 V312 M442 18 V312 M502 18 V312 M562 18 V312" stroke="#deded4" stroke-width="1"></path>
+              <path d="M405 -28 L494 358" stroke="#dfe6e2" stroke-width="54" stroke-linecap="round"></path>
+              <path d="M430 -28 L519 358" stroke="#dfe6e2" stroke-width="54" stroke-linecap="round"></path>
+              <path d="M404 -28 L493 358 M430 -28 L519 358" stroke="#7f9197" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M70 258 H600" stroke="#cdb8a6" stroke-width="34" stroke-linecap="round"></path>
+              <path d="M70 258 H600" stroke="#a65e2d" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 12"></path>
+              <text x="507" y="37" transform="rotate(77 507 37)" fill="#5f6861" font-size="16" font-weight="800">N OLMSTEAD AVE</text>
+              <text x="92" y="251" fill="#5f6861" font-size="14" font-weight="800">W DEVON AVE</text>
+              <rect x="246" y="48" width="148" height="84" rx="4" fill="#e8e4da" stroke="#d5d0c5"></rect>
+              <text x="320" y="83" text-anchor="middle" fill="#174936" font-size="15" font-weight="900">EDISON PARK</text>
+              <text x="320" y="104" text-anchor="middle" fill="#174936" font-size="15" font-weight="900">METRA</text>
+              <path d="M246 132 L394 132 L380 160 L260 160 Z" fill="#d8d3c8"></path>
+              <rect x="188" y="52" width="52" height="70" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+              <rect x="132" y="162" width="86" height="56" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+              <rect x="410" y="166" width="86" height="54" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+              <rect x="180" y="265" width="116" height="40" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+              <rect x="460" y="254" width="92" height="48" rx="3" fill="#ece7dc" stroke="#d5d0c5"></rect>
+              <g>
+                <circle cx="356" cy="142" r="20" fill="#174936"></circle>
+                <text x="356" y="149" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">A</text>
+                <circle cx="474" cy="150" r="20" fill="#245b73"></circle>
+                <text x="474" y="157" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">B</text>
+                <circle cx="322" cy="196" r="20" fill="#245b73"></circle>
+                <text x="322" y="203" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">C</text>
+                <circle cx="216" cy="132" r="20" fill="#a65e2d"></circle>
+                <text x="216" y="139" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">D</text>
+                <circle cx="224" cy="254" r="20" fill="#a65e2d"></circle>
+                <text x="224" y="261" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">E</text>
+                <circle cx="534" cy="284" r="20" fill="#8b918b"></circle>
+                <text x="534" y="291" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">F</text>
+              </g>
+              <path d="M336 128 C338 98 354 82 386 78" fill="none" stroke="#174936" stroke-width="3" stroke-dasharray="7 7"></path>
+              <path d="M374 146 C407 144 437 146 454 150" fill="none" stroke="#245b73" stroke-width="3" stroke-dasharray="7 7"></path>
+            </svg>
+          </div>
+          <table class="location-table">
+            <thead><tr><th></th><th>Candidate placement</th><th>Status</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>Station entrance / desire-line edge</td><td><span class="status">Recommended</span></td><td>Best commuter visibility if property and city permissions work.</td></tr>
+              <tr><td>B</td><td>East sidewalk along N Olmstead Ave</td><td><span class="status">Potential</span></td><td>High foot traffic, but public-way clearance and approval must be confirmed.</td></tr>
+              <tr><td>C</td><td>South side near crosswalk to platform</td><td><span class="status">Potential</span></td><td>Natural pre-board queue area if it preserves access and safety.</td></tr>
+              <tr><td>D</td><td>West side along station building</td><td><span class="status">Lower viability</span></td><td>May be less direct to commuter flow and closer to property constraints.</td></tr>
+              <tr><td>E</td><td>South parking-lot edge</td><td><span class="status">Lower viability</span></td><td>Vehicle movement and visibility tradeoffs.</td></tr>
+              <tr><td>F</td><td>Off-site private parcel</td><td><span class="status">Do not assume</span></td><td>Only useful if it still captures the morning commute path.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <section class="section three-col">
       <div class="panel">
         <h2>Compliance gates</h2>
-        <div class="gate"><div class="icon">A</div><div><h3>BACP/CDPH category</h3><p>Confirm whether coffee cart, mobile food dispenser, mobile prepared food vendor, pop-up, or host path applies. <span class="label">Needs Confirmation</span></p></div></div>
-        <div class="gate"><div class="icon">B</div><div><h3>Menu approval</h3><p>Confirm coffee, cold brew, dairy, and wrapped goods before purchase. <span class="label">Needs Confirmation</span></p></div></div>
-        <div class="gate"><div class="icon">C</div><div><h3>Commissary and storage</h3><p>Document where the cart is stored, cleaned, and serviced. <span class="label">Needs Confirmation</span></p></div></div>
-        <div class="gate"><div class="icon">D</div><div><h3>Insurance and location</h3><p>Confirm property/public-way permission and required coverages. <span class="label">Needs Confirmation</span></p></div></div>
+        <div class="gate"><div class="icon">A</div><div><h3>BACP/CDPH category</h3><p>Confirm whether coffee cart, mobile food dispenser, mobile prepared food vendor, pop-up, or host path applies. <span class="label">Approval gate</span></p></div></div>
+        <div class="gate"><div class="icon">B</div><div><h3>Menu approval</h3><p>Confirm coffee, cold brew, dairy, and wrapped goods before purchase. <span class="label">Approval gate</span></p></div></div>
+        <div class="gate"><div class="icon">C</div><div><h3>Commissary and storage</h3><p>Document where the cart is stored, cleaned, and serviced. <span class="label">Approval gate</span></p></div></div>
+        <div class="gate"><div class="icon">D</div><div><h3>Insurance and location</h3><p>Confirm property/public-way permission and required coverages. <span class="label">Approval gate</span></p></div></div>
       </div>
 
       <div class="panel">
         <h2>Financial scenarios</h2>
         <p>Order-of-magnitude planning model, not quotes. Replace every assumption before spending.</p>
         <table class="scenario-table">
-          <thead><tr><th>Scenario</th><th>Startup</th><th>Break-even/day</th><th>Label</th></tr></thead>
+          <thead><tr><th>Scenario</th><th>Startup</th><th>Break-even/day</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Barebones brewed pilot</td><td>$12.3k</td><td>15 customers if founder-operated, 5% partner share</td><td>Calculated</td></tr>
-            <tr><td>Lean professional pilot</td><td>$21.1k</td><td>44 customers with paid labor and 12% partner share</td><td>Calculated</td></tr>
-            <tr><td>Espresso/full cafe cart</td><td>$44.7k</td><td>Later only after proof</td><td>Assumption</td></tr>
+            <tr><td>Barebones brewed pilot</td><td>$12.3k</td><td>15 customers if founder-operated, 5% partner share</td><td>Planning model</td></tr>
+            <tr><td>Lean professional pilot</td><td>$21.1k</td><td>44 customers with paid labor and 12% partner share</td><td>Planning model</td></tr>
+            <tr><td>Espresso/full cafe cart</td><td>$44.7k</td><td>Later only after proof</td><td>Later phase</td></tr>
           </tbody>
         </table>
       </div>
@@ -640,7 +807,7 @@
 
     <section class="section next-steps">
       <div>
-        <h2>Source-backed next steps</h2>
+        <h2>Next steps</h2>
         <ol class="numbered">
           <li><span><strong>Validate and secure approvals.</strong><br>Engage BACP/CDPH, Moretti's, and property/location authority.</span></li>
           <li><span><strong>Finalize pilot plan.</strong><br>Define menu, hours, staffing, ownership, and success thresholds.</span></li>
@@ -651,7 +818,7 @@
       <div>
         <h2>Sources and proof</h2>
         <table class="sources-table">
-          <thead><tr><th>Proof point</th><th>Value</th><th>Source</th><th>Label</th></tr></thead>
+          <thead><tr><th>Proof point</th><th>Value</th><th>Source</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td>Edison Park Metra address</td><td>6730 North Olmstead Avenue</td><td>Metra station page</td><td>Verified</td></tr>
             <tr><td>Moretti's address</td><td>6727 N Olmsted Ave</td><td>Moretti's official site</td><td>Verified</td></tr>
